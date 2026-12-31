@@ -5,6 +5,7 @@ const fs = require('node:fs');
 // MonsGeek'in VIA tanımı depoya konmadı. İndirip bu adla buraya koyarsan iki test onunla da karşılaştırır.
 const RESMI = __dirname + '/M1-V5-ANSI-VIA.json';
 const resmiYoksa = { skip: !fs.existsSync(RESMI) && 'M1-V5-ANSI-VIA.json yok' };
+require('./dil.js');
 require('./sahte.js');
 require('./via.js');
 require('./veri.js');
@@ -649,4 +650,45 @@ test('profil uyarısı yalnızca yeni makroları gösterir, çözülemeyeni aç�
   assert.match(u, /powershell/);
   assert.match(u, /okunamayan/);
   assert.ok(!u.includes('eski'));
+});
+
+test('kaynaktaki her Türkçe metnin İngilizcesi var, yer tutucular eşleşiyor', () => {
+  const fs = require('node:fs'), eksik = new Set();
+  const bak = (m) => { if (!(m in EN)) eksik.add(m); };
+  const html = fs.readFileSync(__dirname + '/index.html', 'utf8');
+  const [govde] = html.slice(html.indexOf('<body>')).split('<script');
+  for (const [, m] of govde.replace(/<!--.*?-->/gs, '').matchAll(/>([^<>]+)</g)) if (/[a-zçğıöşü]{2}/i.test(m)) bak(m.trim());
+  for (const [, m] of govde.matchAll(/(?:placeholder|aria-label)="([^"]+)"/g)) bak(m);
+  const kaynaklar = ['via', 'veri', 'kisayol', 'studyo', 'gorev', 'klavyem', 'muzik'].map((d) => fs.readFileSync(`${__dirname}/${d}.js`, 'utf8'));
+  for (const s of [...kaynaklar, html.slice(html.lastIndexOf('<script>'))]) {
+    const kod = s.replace(/\/\*.*?\*\//gs, '').replace(/(^|\s)\/\/.*$/gm, '');
+    for (const [, tek, cift] of kod.matchAll(/'((?:[^'\\\n]|\\.)*)'|"([^"\n]*)"/g)) {
+      const m = tek ?? cift;
+      if (m.length > 1 && /[çğıöşüÇĞİÖŞÜ]/.test(m)) bak(m);
+    }
+    for (const [, m] of kod.matchAll(/\bT\('([^']+)'/g)) bak(m);
+  }
+  for (const m of [...GRUPLAR.map((x) => x.ad), ...EFEKTLER.map(([x]) => x), ...HAZIR_KISAYOLLAR.map(([x]) => x), ...TUS_RENKLERI.map((x) => x.ad)]) bak(m);
+  assert.deepEqual([...eksik].filter((m) => !IZINLI.has(m)), []);
+  const yerler = (m) => [...new Set([...m.matchAll(/\{(\d)/g)].map((x) => x[1]))].sort().join();
+  for (const [tr, en] of Object.entries(EN)) assert.equal(yerler(en), yerler(tr), tr);
+});
+const IZINLI = new Set(['M1 V5', 'ıçğöşü']);
+
+test('İngilizcede tuş, kısayol ve makro adları da çevrilir', () => {
+  dil.kod = 'en';
+  try {
+    assert.equal(ad(0x7700), 'Macro 1');
+    assert.equal(ad(0x2c), 'Space');
+    assert.equal(ad(0x0806), 'Win + C');
+    assert.equal(T('{0} tuş kaldı', 1), '1 key left');
+    assert.equal(T('{0} tuş kaldı', 5), '5 keys left');
+    assert.ok(ara('volume').includes(0xa9));
+    assert.equal(taninanKod(0x5201), false);
+    for (const kod of new Set(new SahteKlavye().tuslar.slice(0, 180))) assert.ok(kisaAd(kod).length <= 9, `${ad(kod)} -> ${kisaAd(kod)}`);
+  } finally {
+    dil.kod = 'tr';
+  }
+  assert.equal(ad(0x7700), 'Makro 1');
+  assert.equal(T('{0} tuş kaldı', 1), '1 tuş kaldı');
 });

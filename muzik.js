@@ -39,7 +39,7 @@ async function muzikAc() {
   akis?.getVideoTracks()[0]?.addEventListener('ended', () => muzikDur());
   document.documentElement.classList.add('studyo', 'muzik');
   $('muzik-panel').hidden = false;
-  for (const id of ['geri', 'profiller']) $(id).hidden = true;
+  for (const id of ['dil', 'geri', 'profiller']) $(id).hidden = true;
   $('klavye').inert = true;
   isigiAyarla();
   muzikCiz();
@@ -125,7 +125,7 @@ async function muzikDur() {
   $('muzik-panel').hidden = true;
   motor.kaynak = () => [0, 0, 0];
   if (!v) return;
-  for (const id of ['geri', 'profiller']) $(id).hidden = false;
+  for (const id of ['dil', 'geri', 'profiller']) $(id).hidden = false;
   try {
     await calan; // yolda kalan son renk, geri konan ışığın üstüne yazılmasın
     await v.isikBirak();
@@ -151,8 +151,8 @@ function muzikCiz() {
     b.setAttribute('aria-pressed', b.dataset.kaynak === muzik.kaynak);
     b.disabled = b.dataset.kaynak === 'ses' && !muzik.sesli;
   }
-  $('muzik-metin').textContent = muzik.kaynak === 'ses'
+  $('muzik-metin').textContent = T(muzik.kaynak === 'ses'
     ? 'Bilgisayarında bir şey çal. Baslar parlatır, melodi rengi değiştirir. Klavyende tüm tuşlar birlikte yanar.'
     : muzik.sesli ? 'Klavyen ekranındaki baskın rengi alır.'
-      : 'Klavyen ekranındaki baskın rengi alır. Ses paylaşılmadı; müzik için durdurup yeniden başlat ve "Sistem sesini paylaş"ı aç.';
+      : 'Klavyen ekranındaki baskın rengi alır. Ses paylaşılmadı; müzik için durdurup yeniden başlat ve "Sistem sesini paylaş"ı aç.');
 }

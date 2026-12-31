@@ -40,8 +40,8 @@ function studyoKur() {
     const b = document.createElement('button'), adet = document.createElement('span');
     b.className = 'ampul';
     b.style.setProperty('--renk', renk);
-    adet.textContent = `${i + 1} basış`;
-    b.append(document.createElement('b'), ad, document.createElement('br'), adet);
+    adet.textContent = T('{0} basış', i + 1);
+    b.append(document.createElement('b'), T(ad), document.createElement('br'), adet);
     b.onclick = () => { studyo.renk = i + 1; studyoCiz(); };
     $('ampuller').append(b);
     const g = document.createElement('i');
@@ -49,15 +49,15 @@ function studyoKur() {
     $('giris-isiklari').append(g);
   });
   for (const [isim, duzen] of HAZIRLAR) {
-    const b = Object.assign(document.createElement('button'), { className: 'dugme', textContent: isim });
+    const b = Object.assign(document.createElement('button'), { className: 'dugme', textContent: T(isim) });
     b.onclick = () => hazirUygula(duzen);
     $('hazirlar').append(b);
   }
 
-  const yazi = Object.assign(document.createElement('input'), { id: 'yazi', maxLength: 4, placeholder: 'Oyun', autocomplete: 'off' });
-  yazi.setAttribute('aria-label', 'Tuşlara yazı yaz, en çok 4 harf');
+  const yazi = Object.assign(document.createElement('input'), { id: 'yazi', maxLength: 4, placeholder: 'Luna', autocomplete: 'off' });
+  yazi.setAttribute('aria-label', T('Tuşlara yazı yaz, en çok 4 harf'));
   yazi.oninput = () => hazirUygula(yaziDuzeni(yazi.value, studyo.renk));
-  $('hazirlar').append(el('label', { className: 'yazi-alani' }, 'Yazı yaz', yazi));
+  $('hazirlar').append(el('label', { className: 'yazi-alani' }, T('Yazı yaz'), yazi));
 
   $('studyo-ac').onclick = () => studyoAc();
   $('aktar').onclick = () => (studyo.asama === 'son' ? asamaGec('sec') : aktar());
@@ -240,7 +240,7 @@ function studyoAc(asama = 'sec') {
   document.documentElement.classList.add('studyo');
   $('studyo-panel').hidden = false;
   $('klavye').inert = false;
-  for (const id of ['geri', 'profiller']) $(id).hidden = true;
+  for (const id of ['dil', 'geri', 'profiller']) $(id).hidden = true;
   isigiAyarla();
   ciz();
   if (asama === 'sec' && !sakin.matches) RGB.slice(1).forEach((renk, i) => setTimeout(() => studyo && motor.dalga({ x: -1, y: 3.2 }, renk, 20), 120 + i * 85));
@@ -259,7 +259,7 @@ function studyoKapat() {
     t.el.style.removeProperty('--isik');
   }
   if (!via) return;
-  for (const id of ['geri', 'profiller']) $(id).hidden = false;
+  for (const id of ['dil', 'geri', 'profiller']) $(id).hidden = false;
   ciz();
   $('studyo-ac').focus({ preventScroll: true });
 }
@@ -397,33 +397,34 @@ function studyoCiz() {
     tus.el.firstChild.textContent = kalan || kisaAd(via.durum.tuslar[n]);
     tus.el.firstChild.dataset.harf = kalan ? kisaAd(via.durum.tuslar[n]) : '';
     tus.el.setAttribute('aria-pressed', false);
-    tus.el.setAttribute('aria-label', `${ad(via.durum.tuslar[n])} tuşu, ${kalan ? `${kalan} basış kaldı` : TUS_RENKLERI[no].ad}`);
+    tus.el.setAttribute('aria-label', kalan
+      ? T('{0} tuşu, {1} basış kaldı', ad(via.durum.tuslar[n]), kalan) : T('{0} tuşu, {1}', ad(via.durum.tuslar[n]), T(TUS_RENKLERI[no].ad)));
   }
   const bitti = asama === 'bas' && !kalanTus;
   YERLESIM.find((t) => t.satir === 0 && t.sutun === DUGME_YERI).el.classList.toggle('cagiran', asama === 'basla' || asama === 'kapat' || bitti);
 
-  const [baslik, metin] = {
-    sec: ['Işıkla boya', 'Renk seç, tuşlara tıkla ya da basılı tutup sürükle. Aynı renge yeniden tıklarsan söner.' +
-      (toplam ? ` Aktarırken klavyede toplam ${toplam} kez basacaksın.` : '')],
+  const [baslik, metin, ...degerler] = {
+    sec: ['Işıkla boya', 'Renk seç, tuşlara tıkla ya da basılı tutup sürükle. Aynı renge yeniden tıklarsan söner.'],
     hazir: ['Klavye hazırlanıyor', 'Bir saniye.'],
     basla: ['Klavyedeki ayar düğmesine bas', 'Klavyenin sağ üstündeki yuvarlak düğme. Tüm ışıklar söner, klavyedeki eski tuş renkleri silinir.'],
     bas: bitti
       ? ['Hepsi tamam, ayar düğmesine bir kez daha bas', 'Renkler klavyeye kaydedilir ve tuşlar yeniden yazı yazar.']
-      : ['Tuşlara üstündeki sayı kadar bas', `${kalanTus} tuş, ${kalanBasis} basış kaldı. Sol üstteki küçük harf tuşun adı. Klavye bu sırada yazmaz; bırakmak için klavyendeki yuvarlak düğmeye bas.`],
+      : ['Tuşlara üstündeki sayı kadar bas', '{0} tuş, {1} basış kaldı. Sol üstteki küçük harf tuşun adı. Klavye bu sırada yazmaz; bırakmak için klavyendeki yuvarlak düğmeye bas.', kalanTus, kalanBasis],
     kurtar: ['Klavyende bir harfe bas', 'Son aktarma yarıda kalmış. Klavyenin yazıp yazmadığına bakıp düzelteceğim.'],
     kapat: ['Ayar düğmesine bir kez bas', 'Klavye hâlâ renk kaydında, bu yüzden yazmıyor. Düğme kaydı bitirir.'],
     son: studyo.eksik
-      ? ['Yarım kaydedildi', `${studyo.eksik} tuş istediğin renkte değil. Aynı düzeni yeniden aktarabilirsin.`]
+      ? ['Yarım kaydedildi', '{0} tuş istediğin renkte değil. Aynı düzeni yeniden aktarabilirsin.', studyo.eksik]
       : ['Renkler klavyende', 'Uygulama kapalıyken de kalır. Klavyen ekrandan farklı görünüyorsa yeniden aktar.'],
   }[asama];
-  if ($('studyo-baslik').textContent !== baslik) $('studyo-baslik').textContent = baslik;
-  if ($('studyo-metin').textContent !== metin) $('studyo-metin').textContent = metin;
+  const aciklama = T(metin, ...degerler) + (asama === 'sec' && toplam ? ' ' + T('Aktarırken klavyede toplam {0} kez basacaksın.', toplam) : '');
+  if ($('studyo-baslik').textContent !== T(baslik)) $('studyo-baslik').textContent = T(baslik);
+  if ($('studyo-metin').textContent !== aciklama) $('studyo-metin').textContent = aciklama;
 
   $('ampuller').hidden = $('hazirlar').hidden = asama !== 'sec';
   [...$('ampuller').children].forEach((b, i) => b.setAttribute('aria-pressed', i + 1 === studyo.renk));
   $('aktar').hidden = asama !== 'sec' && asama !== 'son';
-  $('aktar').textContent = asama === 'son' ? 'Boyamaya dön' : 'Klavyeye aktar';
+  $('aktar').textContent = T(asama === 'son' ? 'Boyamaya dön' : 'Klavyeye aktar');
   $('aktar').disabled = asama === 'sec' && !toplam;
   $('studyo-cik').hidden = !['sec', 'basla', 'son'].includes(asama);
-  $('studyo-cik').textContent = { basla: 'Vazgeç', son: 'Bitir' }[asama] ?? 'Çık';
+  $('studyo-cik').textContent = T({ basla: 'Vazgeç', son: 'Bitir' }[asama] ?? 'Çık');
 }

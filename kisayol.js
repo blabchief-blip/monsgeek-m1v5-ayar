@@ -57,7 +57,7 @@
     };
     for (const h of metin.replace(/\r\n?/g, '\n')) {
       const t = TUSLAR.get(h);
-      if (!t) throw new Error(`"${h}" karakteri klavyeden yazılamıyor.`);
+      if (!t) throw new Error(T('"{0}" karakteri klavyeden yazılamıyor.', h));
       gec(t[0]);
       cikti.push(1, 1, t[1]);
       if (t[2]) { gec(0); cikti.push(1, 1, BOSLUK); } // ölü tuş ancak boşlukla kendi işaretini yazar
@@ -105,10 +105,14 @@
     if (!yeni.length) return null;
     const satirlar = yeni.map((m) => {
       const metin = makroOku(m);
-      return '• ' + (metin === null ? 'İçeriği okunamayan makro (tuş kombinasyonu olabilir)' : metin.replace(/\n/g, ' ⏎ ').slice(0, 120));
+      return '• ' + (metin === null ? T('İçeriği okunamayan makro (tuş kombinasyonu olabilir)') : metin.replace(/\n/g, ' ⏎ ').slice(0, 120));
     });
-    return `Bu dosyada ${yeni.length} yeni makro var. Atandığı tuşa basınca bilgisayarına kendiliğinden yazı yazar ve komut çalıştırabilir:\n\n` +
-      `${satirlar.slice(0, 8).join('\n')}${satirlar.length > 8 ? `\n… ve ${satirlar.length - 8} makro daha` : ''}\n\nYalnızca güvendiğin birinin dosyasını yükle. Devam edilsin mi?`;
+    if (satirlar.length > 8) satirlar.splice(8, Infinity, T('… ve {0} makro daha', satirlar.length - 8));
+    return [
+      T('Bu dosyada {0} yeni makro var. Atandığı tuşa basınca bilgisayarına kendiliğinden yazı yazar ve komut çalıştırabilir:', yeni.length),
+      satirlar.join('\n'),
+      T('Yalnızca güvendiğin birinin dosyasını yükle. Devam edilsin mi?'),
+    ].join('\n\n');
   }
   const makroBirlestir = (yuvalar) => yuvalar.flatMap((y) => [...y, 0]);
 

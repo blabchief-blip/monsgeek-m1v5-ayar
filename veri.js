@@ -52,13 +52,13 @@
   };
 
   const degistiriciler = (kod) => {
-    const sag = kod & 0x1000 ? 'Sağ ' : '';
-    return [['Ctrl', 0x100], ['Shift', 0x200], ['Alt', 0x400], ['Win', 0x800]].filter(([, b]) => kod & b).map(([a]) => sag + a);
+    const sag = (a) => (kod & 0x1000 ? T('Sağ {0}', a) : a);
+    return [['Ctrl', 0x100], ['Shift', 0x200], ['Alt', 0x400], ['Win', 0x800]].filter(([, b]) => kod & b).map(([a]) => sag(a));
   };
-  const ad = (kod) => ADLAR[kod] ?? (kod >= 0x7700 && kod < 0x7710 ? `Makro ${kod - 0x76ff}` : null) ??
-    (kod > 0x100 && kod < 0x2000 && ADLAR[kod & 0xff] && kod & 0xf00 ? [...degistiriciler(kod), ADLAR[kod & 0xff]].join(' + ') : null) ?? '0x' + kod.toString(16).toUpperCase().padStart(4, '0');
+  const ad = (kod) => (ADLAR[kod] && T(ADLAR[kod])) ?? (kod >= 0x7700 && kod < 0x7710 ? T('Makro {0}', kod - 0x76ff) : null) ??
+    (kod > 0x100 && kod < 0x2000 && ADLAR[kod & 0xff] && kod & 0xf00 ? [...degistiriciler(kod), T(ADLAR[kod & 0xff])].join(' + ') : null) ?? '0x' + kod.toString(16).toUpperCase().padStart(4, '0');
   const taninanKod = (kod) => !ad(kod).startsWith('0x');
-  const kisaAd = (kod) => KISA[kod] ?? ad(kod);
+  const kisaAd = (kod) => T(KISA[kod] ?? ad(kod));
 
   const TURKCE = [0x2f, 0x30, 0x33, 0x34, 0x0c, 0x36, 0x37, 0x64, 0x35, 0x2d, 0x2e, 0x31, 0x38];
   const GRUPLAR = [

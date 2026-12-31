@@ -2,7 +2,7 @@
 
 **Türkçe** | [English](README.en.md)
 
-MonsGeek M1 V5 **VIA** (ANSI, `342D:E4C5`) klavyesi için sade, Türkçe ayar ekranı. Tarayıcıda çalışır, kurulum ve kütüphane yok.
+MonsGeek M1 V5 **VIA** (ANSI, `342D:E4C5`) klavyesi için sade ayar ekranı. Arayüzü Türkçe ve İngilizcedir. Tarayıcıda çalışır, kurulum ve kütüphane yok.
 
 ![Işık ekranı](docs/isik.png)
 
@@ -49,7 +49,7 @@ Klavye seri numarası bildirmediği için Chrome izni her açılışta yeniden i
 node --test test.js
 ```
 
-`via.js` klavyeyle konuşur, `veri.js` yerleşim ve adları tutar, `isik.js` ekrandaki ışığı çizer; diğer dosyalar ekranlardır. `sahte.js` testlerin ve demonun kullandığı sahte klavyedir.
+`via.js` klavyeyle konuşur, `veri.js` yerleşim ve adları, `dil.js` İngilizce çevirileri tutar, `isik.js` ekrandaki ışığı çizer; diğer dosyalar ekranlardır. `sahte.js` testlerin ve demonun kullandığı sahte klavyedir.
 
 MonsGeek veya Akko ile bağlantısı yoktur; markalar sahiplerine aittir. Tuş ve efekt numaraları QMK, VIA ve MonsGeek'in yayımladığı kaynaklardan öğrenildi.
 

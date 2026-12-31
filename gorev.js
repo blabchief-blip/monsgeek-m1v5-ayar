@@ -28,7 +28,7 @@ let kisayol = { mod: new Set(['Ctrl']), kod: null };
 
 function gorevKur() {
   for (const isim of Object.keys(OZEL_GRUPLAR))
-    $('gruplar').append(el('button', { textContent: isim, onclick: () => { grup = isim; $('ara').value = ''; ciz(); } }));
+    $('gruplar').append(el('button', { textContent: T(isim), onclick: () => { grup = isim; $('ara').value = ''; ciz(); } }));
   for (const mod of Object.keys(DEGISTIRICILER))
     $('kisayol-mod').append(el('button', {
       textContent: mod,
@@ -61,19 +61,19 @@ function kisayolCiz(kod) {
 }
 
 function kisayolDugmesi([isim, k], kod) {
-  const b = el('button', { className: 'gorev', onclick: () => ata(k) }, isim, el('small', { textContent: ad(k) }));
+  const b = el('button', { className: 'gorev', onclick: () => ata(k) }, T(isim), el('small', { textContent: ad(k) }));
   b.dataset.kod = k;
   b.setAttribute('aria-pressed', k === kod);
   return b;
 }
 
-const kisayolAra = (aranan) => HAZIR_KISAYOLLAR.filter(([isim]) => sade(isim).includes(sade(aranan)));
+const kisayolAra = (aranan) => HAZIR_KISAYOLLAR.filter(([isim]) => sade(T(isim)).includes(sade(aranan)));
 
 /* ---------- makro ---------- */
 
 const makroMetni = (bayt) => {
   const m = makroOku(bayt);
-  return m === null ? 'Başka programın makrosu' : m.replace(/\n/g, ' ⏎ ');
+  return m === null ? T('Başka programın makrosu') : m.replace(/\n/g, ' ⏎ ');
 };
 
 // "Makro 2" yerine içeriğini de gösterir.
@@ -81,20 +81,20 @@ function gorevAdi(kod) {
   const no = kod - 0x7700;
   if (no < 0 || no > 15) return ad(kod);
   const bayt = makroBol(via.durum.makro)[no];
-  return `${ad(kod)}, ${bayt.length ? `"${makroMetni(bayt)}"` : 'boş'}`;
+  return bayt.length ? `${ad(kod)}, "${makroMetni(bayt)}"` : T('{0}, boş', ad(kod));
 }
 
 function makroCiz(kod) {
   $('makro-ata').disabled = !$('makro-metin').value;
   const satirlar = makroBol(via.durum.makro).flatMap((bayt, no) => {
     if (!bayt.length) return [];
-    const b = el('button', { className: 'gorev', onclick: () => ata(0x7700 + no) }, makroMetni(bayt), el('small', { textContent: `Makro ${no + 1}` }));
+    const b = el('button', { className: 'gorev', onclick: () => ata(0x7700 + no) }, makroMetni(bayt), el('small', { textContent: T('Makro {0}', no + 1) }));
     b.setAttribute('aria-pressed', kod === 0x7700 + no);
-    const sil = el('button', { className: 'dugme', textContent: 'Sil', onclick: () => makroSil(no) });
-    sil.setAttribute('aria-label', `Makro ${no + 1} sil`);
+    const sil = el('button', { className: 'dugme', textContent: T('Sil'), onclick: () => makroSil(no) });
+    sil.setAttribute('aria-label', T('Makro {0} sil', no + 1));
     return [el('div', { className: 'makro-satir' }, b, sil)];
   });
-  $('gorevler').replaceChildren(...(satirlar.length ? satirlar : [el('p', { className: 'bos', textContent: 'Henüz makro yok. Yukarıya metni yaz, seçili tuşa ata.' })]));
+  $('gorevler').replaceChildren(...(satirlar.length ? satirlar : [el('p', { className: 'bos', textContent: T('Henüz makro yok. Yukarıya metni yaz, seçili tuşa ata.') })]));
 }
 
 function makroAta(metin) {
@@ -138,13 +138,13 @@ const ayniAyar = (a, b) => ['tuslar', 'dugme', 'makro'].every((k) => JSON.string
 function profilleriCiz() {
   $('profil-listesi').replaceChildren(...profiller().map(({ ad: isim, profil }) => {
     const yuklu = via?.durum && ayniAyar(profil, via.durum);
-    const sil = el('button', { className: 'profil-sil', textContent: 'Sil', onclick: () => profilSil(isim) });
-    sil.setAttribute('aria-label', `${isim} profilini sil`);
+    const sil = el('button', { className: 'profil-sil', textContent: T('Sil'), onclick: () => profilSil(isim) });
+    sil.setAttribute('aria-label', T('{0} profilini sil', isim));
     return el('div', { className: 'profil-satir' + (yuklu ? ' yuklu' : '') }, el('button', {
-      textContent: yuklu ? `${isim} · yüklü` : isim,
+      textContent: yuklu ? T('{0} · yüklü', isim) : isim,
       onclick: (e) => {
         menudenSec(e);
-        yap(async () => { await isikBosalt(); await via.profilYukle(profil); }, `"${isim}" yüklendi. Vazgeçersen Geri al.`);
+        yap(async () => { await isikBosalt(); await via.profilYukle(profil); }, T('"{0}" yüklendi. Vazgeçersen Geri al.', isim));
       },
     }), sil);
   }));
@@ -160,11 +160,11 @@ function profilKaydet(isim) {
     if (!depo.yaz(PROFIL_ANAHTARI, yeni)) throw new Error('Tarayıcı profili saklayamadı. Dosyaya kaydetmeyi dene.');
     $('profil-adi').value = '';
     profilleriCiz();
-  }, `"${isim}" kaydedildi.`);
+  }, T('"{0}" kaydedildi.', isim));
 }
 
 function profilSil(isim) {
-  if (!confirm(`"${isim}" profili silinsin mi? Klavyedeki ayarlar değişmez.`)) return;
+  if (!confirm(T('"{0}" profili silinsin mi? Klavyedeki ayarlar değişmez.', isim))) return;
   depo.yaz(PROFIL_ANAHTARI, profiller().filter((p) => p.ad !== isim));
   profilleriCiz();
   $('profil-adi').focus();

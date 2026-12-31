@@ -33,7 +33,7 @@
 
   .sayfa { max-width: min(1180px, 138dvh); margin: 0 auto; padding: 20px 24px 14px; }
   header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-  h1 { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+  h1 { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; white-space: nowrap; }
   #baglanti { color: var(--soluk); margin-right: auto; }
 
   .dugme {
@@ -280,6 +280,7 @@
   <header>
     <h1>M1 V5</h1>
     <span id="baglanti" role="status">Bağlı değil</span>
+    <button class="dugme" id="dil"></button>
     <button class="dugme" id="geri" hidden title="Ctrl+Z">Geri al</button>
     <div class="menu-kap" id="profiller" hidden>
       <button class="dugme" id="menu-ac" aria-expanded="false" aria-controls="menu">Profiller</button>
@@ -413,6 +414,7 @@
 
 <div class="gizli" id="duyuru" role="status"></div>
 
+<script src="dil.js"></script>
 <script src="via.js"></script>
 <script src="veri.js"></script>
 <script src="isik.js"></script>
@@ -442,18 +444,18 @@ const donen = (t) => t.satir === 0 && t.sutun === 14;
 /* ---------- bağlantı ---------- */
 
 function karsila(baslik, metin, dugme = true) {
-  $('karsilama-baslik').textContent = baslik;
-  $('karsilama-metin').textContent = metin;
+  $('karsilama-baslik').textContent = T(baslik);
+  $('karsilama-metin').textContent = T(metin);
   $('bagla').hidden = !dugme;
   $('karsilama').hidden = false;
   for (const id of ['uygulama', 'geri', 'profiller']) $(id).hidden = true;
-  $('baglanti').textContent = 'Bağlı değil';
+  $('baglanti').textContent = T('Bağlı değil');
 }
 
 async function baglan(yeni) {
   if (baglaniyor || via) return;
   baglaniyor = true;
-  $('baglanti').textContent = 'Klavye okunuyor…';
+  $('baglanti').textContent = T('Klavye okunuyor…');
   const deneme = new Via(yeni, { gecmis });
   cihaz = yeni;
   via = deneme;
@@ -464,7 +466,7 @@ async function baglan(yeni) {
     await isigiKurtar(deneme);
     $('karsilama').hidden = true;
     for (const id of ['uygulama', 'geri', 'profiller']) $(id).hidden = false;
-    $('baglanti').textContent = DEMO ? 'Demo, klavye bağlı değil' : 'Bağlı';
+    $('baglanti').textContent = T(DEMO ? 'Demo, klavye bağlı değil' : 'Bağlı');
     ciz();
     await yarimKaydiKurtar(deneme);
     ciz();
@@ -514,6 +516,7 @@ const bizimki = (d) =>
 
 let bildirimSayaci;
 function bildir(metin) {
+  metin = T(metin);
   $('bildirim')?.remove();
   const b = Object.assign(document.createElement('div'), { id: 'bildirim', textContent: metin });
   b.setAttribute('aria-hidden', true);
@@ -568,7 +571,7 @@ function seciliKod() {
 }
 
 const fnOnayi = () => katman !== 0 || secili.satir !== 5 || secili.sutun !== 10 ||
-  confirm('Fn tuşunu değiştirirsen Fn kısayollarına ulaşamayabilirsin. Devam edilsin mi?');
+  confirm(T('Fn tuşunu değiştirirsen Fn kısayollarına ulaşamayabilirsin. Devam edilsin mi?'));
 
 function ata(kod) {
   if (kod !== seciliKod() && !fnOnayi()) return;
@@ -605,11 +608,11 @@ function kur() {
   $('klavye').append(parca);
 
   for (const g of GRUPLAR) {
-    const b = Object.assign(document.createElement('button'), { textContent: g.ad });
+    const b = Object.assign(document.createElement('button'), { textContent: T(g.ad) });
     b.onclick = () => { grup = g.ad; $('ara').value = ''; ciz(); };
     $('gruplar').append(b);
   }
-  for (const [isim, no] of EFEKTLER) $('efekt').append(new Option(isim, no));
+  for (const [isim, no] of EFEKTLER) $('efekt').append(new Option(T(isim), no));
   studyoKur();
   gorevKur();
   klavyemKur();
@@ -631,7 +634,7 @@ function ciz() {
     t.el.classList.toggle('riskli', kod === 0x7c03 || kod === 0x7c00);
     t.el.classList.toggle('degisti', kod !== ilk.tuslar[n] || (donen(t) && String(d.dugme[katman]) !== String(ilk.dugme[katman])));
     t.el.setAttribute('aria-pressed', t === secili);
-    t.el.setAttribute('aria-label', donen(t) ? 'Ayar düğmesi' : `${taban} tuşu, görevi: ${ad(kod)}`);
+    t.el.setAttribute('aria-label', donen(t) ? T('Ayar düğmesi') : T('{0} tuşu, görevi: {1}', taban, ad(kod)));
   }
   for (const b of $('katmanlar').children) b.setAttribute('aria-pressed', +b.dataset.katman === katman);
   $('klavye').classList.toggle('fn', katman === 1);
@@ -639,8 +642,8 @@ function ciz() {
 
   if (secili) {
     const kod = seciliKod(), dugmeMi = donen(secili);
-    $('secili-ad').textContent = dugmeMi ? 'Ayar düğmesi' : `${ad(ilk.tuslar[yer(0, secili)])} tuşu`;
-    $('secili-gorev').textContent = `Şu anki görevi: ${gorevAdi(kod)}`;
+    $('secili-ad').textContent = dugmeMi ? T('Ayar düğmesi') : T('{0} tuşu', ad(ilk.tuslar[yer(0, secili)]));
+    $('secili-gorev').textContent = T('Şu anki görevi: {0}', gorevAdi(kod));
     $('uyari').hidden = kod !== 0x7c03;
     $('hareketler').hidden = !dugmeMi;
     for (const b of $('hareketler').children) b.setAttribute('aria-pressed', b.dataset.hareket === hareket);
@@ -668,11 +671,11 @@ function gorevleriCiz(kod) {
     return b;
   }), ...kisayollar.map((h) => kisayolDugmesi(h, kod)));
   if (!kodlar.length && !kisayollar.length)
-    $('gorevler').append(Object.assign(document.createElement('p'), { className: 'bos', textContent: 'Bu adla bir görev yok.' }));
+    $('gorevler').append(Object.assign(document.createElement('p'), { className: 'bos', textContent: T('Bu adla bir görev yok.') }));
   if (odak) $('gorevler').querySelector(`[data-kod="${odak}"]`)?.focus();
 }
 
-const yuzde = (oran) => '%' + Math.round(oran * 100);
+const yuzde = (oran) => (dil.kod === 'tr' ? '%' : '') + Math.round(oran * 100) + (dil.kod === 'tr' ? '' : '%');
 function isigiCiz() {
   // Kaydırıcı sürüklenirken klavyeden gelen eski değer üzerine yazılmasın.
   if (!isikBekliyor) {
@@ -691,9 +694,9 @@ function isikOnizle() {
   $('renk-satiri').hidden = RENKSIZ.has(e);
   $('basinca').hidden = !basincaMi(e);
   $('gokkusagi-notu').hidden = e < 12 || e > 22 || e === 20;
-  $('gokkusagi-notu').textContent = renktenHs($('renk').value)[1] > 60
+  $('gokkusagi-notu').textContent = T(renktenHs($('renk').value)[1] > 60
     ? 'Bu efekt tüm renkleri dolaşır. Seçtiğin renk yalnızca ne kadar canlı yanacağını belirler.'
-    : 'Renk beyazken bu efekt de beyaz yanar. Gökkuşağı için canlı bir renk seç.';
+    : 'Renk beyazken bu efekt de beyaz yanar. Gökkuşağı için canlı bir renk seç.');
   isigiAyarla();
 }
 
@@ -826,6 +829,13 @@ $('ilke-don').onclick = (e) => {
 };
 
 /* ---------- başlangıç ---------- */
+
+$('dil').textContent = dil.kod === 'tr' ? 'English' : 'Türkçe';
+$('dil').lang = dil.kod === 'tr' ? 'en' : 'tr';
+$('dil').onclick = async () => {
+  try { await isikBosalt(); } catch (e) { return hataBildir(e); } // sayfa yenilenmeden önce bekleyen ışık ayarı yazılsın
+  dilDegistir();
+};
 
 kur();
 if (DEMO) {
