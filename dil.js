@@ -23,7 +23,7 @@
     Görünüm: 'View', 'Tuş testi': 'Key test', 'Isı haritası': 'Heat map', 'Fn rehberi': 'Fn guide', Denendi: 'Tested', 'Çift basıyor': 'Double-types', 'Şu an basılı': 'Pressed now',
     'Baştan başla': 'Start over', Az: 'Few', Çok: 'Many', 'Sayıları sil': 'Clear counts', 'Fn kısayolların': 'Your Fn shortcuts', Yazdır: 'Print',
     'Yalnızca hangi tuşa kaç kez bastığın sayılır; sırası ve yazdıkların tutulmaz, veri bu bilgisayardan çıkmaz. Uygulama açık ve klavye kabloluyken sayar.':
-      'Only the number of presses per key is counted. Neither the order nor what you type is kept, and the data never leaves this computer. Counting works while the app is open and the keyboard is wired.',
+      'Only the number of presses per key is counted. Neither the order nor what you type is kept, and the data never leaves this computer. Counting works while the app is open and the keyboard is connected by cable.',
     'Müzikle dans': 'Dance to music', 'Klavyen dans ediyor': 'Your keyboard is dancing', 'Işığın kaynağı': 'Light source', 'Sese göre': 'By sound', 'Ekran rengine göre': 'By screen colour', Durdur: 'Stop',
     'Işık stüdyosu': 'Light studio', 'Işık rengi': 'Light colour', 'Hazır düzenler': 'Presets', Çık: 'Exit', 'Klavyeye aktar': 'Send to keyboard',
 
@@ -107,7 +107,7 @@
     'Yüklemeyi durdur': 'Stop loading', 'Sayfayı yenile': 'Refresh page', 'Sık kullanılanlar': 'Favourites', 'Ekranı aydınlat': 'Screen brighter', 'Ekranı karart': 'Screen dimmer',
     'İmleç yukarı': 'Pointer up', 'İmleç aşağı': 'Pointer down', 'İmleç sola': 'Pointer left', 'İmleç sağa': 'Pointer right', 'Sol tık': 'Left click', 'Sağ tık': 'Right click', 'Orta tık': 'Middle click',
     'Fare geri': 'Mouse back', 'Fare ileri': 'Mouse forward', 'Tekerlek yukarı': 'Wheel up', 'Tekerlek aşağı': 'Wheel down', 'Tekerlek sola': 'Wheel left', 'Tekerlek sağa': 'Wheel right',
-    'Win tuşunu kilitle': 'Lock the Win key', 'NKRO aç/kapat': 'Toggle NKRO', 'Klavye belleğini sil': 'Erase keyboard memory', 'Işığı aç/kapat': 'Toggle light', 'Sonraki efekt': 'Next effect', 'Önceki efekt': 'Previous effect',
+    'Win tuşunu kilitle': 'Lock the Win key', 'NKRO aç/kapat': 'Toggle NKRO', 'Klavye belleğini sil': 'Erase keyboard memory', 'Işığı aç/kapat': 'Key light on\u00a0/\u00a0off', 'Sonraki efekt': 'Next effect', 'Önceki efekt': 'Previous effect',
     'Sonraki renk': 'Next colour', 'Önceki renk': 'Previous colour', 'Rengi doygunlaştır': 'More vivid', 'Rengi soldur': 'Less vivid', 'Işığı artır': 'Key light brighter', 'Işığı azalt': 'Key light dimmer',
     'Efekti hızlandır': 'Faster effect', 'Efekti yavaşlat': 'Slower effect', 'Pil durumu': 'Battery level', 'Renk kaydı': 'Colour recording', 'WASD ile okları değiştir': 'Swap WASD and arrows', 'Sağ Ctrl / Menü değiştir': 'Swap Right Ctrl / Menu',
     // Tuş üstü kısa adlar
