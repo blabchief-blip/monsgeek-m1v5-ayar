@@ -42,7 +42,7 @@ function klavyemKur() {
     izle();
   };
   $('isi-sil').onclick = () => {
-    if (!confirm(T('Tüm basış sayıları silinsin mi?'))) return;
+    if (!confirm(T('Tüm basış sayıları sıfırlansın mı?'))) return;
     isi = { acik: isi.acik, sayilar: {}, baslangic: new Date().toISOString() };
     isiSakla();
     klavyemCiz();
@@ -116,7 +116,7 @@ function klavyemCiz() {
     const kalan = YERLESIM.length - test.denenen, { supheli } = test;
     $('test-baslik').textContent = !test.denenen ? T('Her tuşa bir kez bas') : kalan ? T('{0} tuş kaldı', kalan) : T('Bütün tuşlar çalışıyor');
     $('test-metin').textContent = supheli.length
-      ? T('Tek basışta iki kez algılanan: {0}. Bir daha dene; tekrarlarsa anahtarını (switch) değiştir.', supheli.map(tusAdi).join(', '))
+      ? T('Tek basışta iki kez algılanan: {0}. Bir daha dene; tekrarlarsa tuş anahtarını (switch) değiştir.', supheli.map(tusAdi).join(', '))
       : T("Bastığın tuş burada yanar, denenen tuşlar yeşil kalır. Tek basışta iki kez algılanan olursa kırmızı olur. Çıkmak için Esc'ye iki kez bas.");
   } else if (klavyemGorunum === 'isi') {
     const sirali = Object.entries(isi.sayilar).sort((a, b) => b[1] - a[1]), toplam = sirali.reduce((a, [, s]) => a + s, 0);

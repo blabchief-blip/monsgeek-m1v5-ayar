@@ -6,7 +6,7 @@
     .map(([satir, sutun, x, y, w]) => ({ satir, sutun, x, y, w }));
 
   const ADLAR = {
-    0x0000: 'Kapalı', 0x0001: 'Normal ile aynı', 0x5221: 'Fn', 0x5223: 'Fn (Mac)', 0x5224: 'Özel katman',
+    0x0000: 'Kapalı', 0x0001: 'Normal ile aynı', 0x5221: 'Fn', 0x5223: 'Fn (Mac)', 0x5224: 'Özel tuş düzeni',
     0x28: 'Enter', 0x29: 'Esc', 0x2a: 'Geri sil', 0x2b: 'Tab', 0x2c: 'Boşluk', 0x39: 'Caps Lock',
     0x46: 'Print Screen', 0x47: 'Scroll Lock', 0x48: 'Pause', 0x49: 'Insert', 0x4a: 'Home', 0x4b: 'Page Up',
     0x4c: 'Delete', 0x4d: 'End', 0x4e: 'Page Down', 0x4f: '→', 0x50: '←', 0x51: '↓', 0x52: '↑', 0x53: 'Num Lock',
@@ -18,19 +18,19 @@
     0xa5: 'Bilgisayarı kapat', 0xa6: 'Uyku', 0xa7: 'Uyandır',
     0xa8: 'Sesi kapat', 0xa9: 'Sesi aç', 0xaa: 'Sesi kıs', 0xab: 'Sonraki parça', 0xac: 'Önceki parça',
     0xad: 'Durdur', 0xae: 'Oynat / Duraklat', 0xaf: 'Müzik uygulaması', 0xb1: 'E-posta', 0xb2: 'Hesap makinesi',
-    0xb3: 'Dosyalar', 0xb4: 'Web araması', 0xb5: 'Tarayıcı', 0xb6: 'Tarayıcıda geri', 0xb7: 'Tarayıcıda ileri',
+    0xb3: 'Dosyalar', 0xb4: 'Web araması', 0xb5: 'Web tarayıcısı', 0xb6: 'Tarayıcıda geri', 0xb7: 'Tarayıcıda ileri',
     0xb8: 'Yüklemeyi durdur', 0xb9: 'Sayfayı yenile', 0xba: 'Sık kullanılanlar', 0xbd: 'Ekranı aydınlat', 0xbe: 'Ekranı karart',
     0xc1: 'Mission Control',
     0xcd: 'İmleç yukarı', 0xce: 'İmleç aşağı', 0xcf: 'İmleç sola', 0xd0: 'İmleç sağa', 0xd1: 'Sol tık', 0xd2: 'Sağ tık',
     0xd3: 'Orta tık', 0xd4: 'Fare geri', 0xd5: 'Fare ileri', 0xd9: 'Tekerlek yukarı', 0xda: 'Tekerlek aşağı',
     0xdb: 'Tekerlek sola', 0xdc: 'Tekerlek sağa',
-    0x700b: 'Win tuşunu kilitle', 0x7013: 'NKRO aç/kapat', 0x7c00: 'Bootloader', 0x7c03: 'Klavye belleğini sil',
-    0x7820: 'Işığı aç/kapat', 0x7821: 'Sonraki efekt', 0x7822: 'Önceki efekt', 0x7823: 'Sonraki renk', 0x7824: 'Önceki renk',
-    0x7825: 'Rengi doygunlaştır', 0x7826: 'Rengi soldur', 0x7827: 'Işığı artır', 0x7828: 'Işığı azalt',
+    0x700b: 'Win tuşunu kilitle', 0x7013: 'Çoklu tuş algılama (NKRO)', 0x7c00: 'Bootloader', 0x7c03: 'Klavye belleğini sil',
+    0x7820: 'Klavye ışığını aç / kapat', 0x7821: 'Sonraki efekt', 0x7822: 'Önceki efekt', 0x7823: 'Sonraki renk', 0x7824: 'Önceki renk',
+    0x7825: 'Rengi canlandır', 0x7826: 'Rengi soldur', 0x7827: 'Klavye ışığını artır', 0x7828: 'Klavye ışığını azalt',
     0x7829: 'Efekti hızlandır', 0x782a: 'Efekti yavaşlat',
     0x7e00: 'Bluetooth 1', 0x7e01: 'Bluetooth 2', 0x7e02: 'Bluetooth 3', 0x7e03: 'Bluetooth 4', 0x7e04: 'Bluetooth 5',
-    0x7e05: '2.4G', 0x7e06: 'USB', 0x7e07: 'Pil durumu', 0x7e53: 'Renk kaydı',
-    0x7e1f: 'Siri (Mac)', 0x7e20: 'WASD ile okları değiştir', 0x7e21: 'Sağ Ctrl / Menü değiştir',
+    0x7e05: 'Kablosuz alıcı (2.4G)', 0x7e06: 'USB', 0x7e07: 'Pil durumu', 0x7e53: 'Renk kaydı',
+    0x7e1f: 'Siri (Mac)', 0x7e20: 'WASD ile okların yerini değiştir', 0x7e21: 'Sağ Ctrl / Menü değiştir',
   };
   const aralik = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
   for (const k of aralik(0x04, 0x1d)) ADLAR[k] ??= String.fromCharCode(61 + k);
@@ -48,7 +48,7 @@
     0xb2: 'Hesap', 0xb3: 'Dosya', 0xb4: 'Ara', 0xb5: 'Web', 0xbd: 'Ekran +', 0xbe: 'Ekran −',
     0x5224: 'Özel', 0x700b: 'Kilit', 0x7013: 'NKRO', 0x7c03: 'Sıfırla',
     0x7820: 'Işık', 0x7821: 'Efekt', 0x7825: 'Canlı', 0x7826: 'Soluk', 0x7827: 'Işık +', 0x7828: 'Işık −', 0x7829: 'Hız +', 0x782a: 'Hız −',
-    0x7e00: 'BT 1', 0x7e01: 'BT 2', 0x7e02: 'BT 3', 0x7e03: 'BT 4', 0x7e04: 'BT 5', 0x7e07: 'Pil', 0x7e20: 'WASD', 0x7e21: 'Menü',
+    0x7e00: 'BT 1', 0x7e01: 'BT 2', 0x7e02: 'BT 3', 0x7e03: 'BT 4', 0x7e04: 'BT 5', 0x7e05: '2.4G', 0x7e07: 'Pil', 0x7e20: 'WASD', 0x7e21: 'Menü',
   };
 
   const degistiriciler = (kod) => {
@@ -64,7 +64,7 @@
   const GRUPLAR = [
     { ad: 'Harf/Rakam', kodlar: [...aralik(0x04, 0x27).filter((k) => k !== 0x0c), ...aralik(0x54, 0x63)] },
     { ad: 'Türkçe', kodlar: TURKCE },
-    { ad: 'Medya', kodlar: [0xa9, 0xaa, 0xa8, 0xae, 0xab, 0xac, 0xad, 0xaf, 0xbd, 0xbe, ...aralik(0x7820, 0x782a)] },
+    { ad: 'Medya/Işık', kodlar: [0xa9, 0xaa, 0xa8, 0xae, 0xab, 0xac, 0xad, 0xaf, 0xbd, 0xbe, ...aralik(0x7820, 0x782a)] },
     { ad: 'Fare', kodlar: [...aralik(0xd1, 0xd5), ...aralik(0xd9, 0xdc), ...aralik(0xcd, 0xd0)] },
     {
       ad: 'Sistem',

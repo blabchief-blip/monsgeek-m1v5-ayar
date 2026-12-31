@@ -292,7 +292,7 @@
         </form>
         <button id="kaydet">Profili dosyaya kaydet</button>
         <button id="yukle">Dosyadan profil yükle</button>
-        <button id="ilke-don">İlk yedeğe dön</button>
+        <button id="ilke-don">İlk bağlantıdaki ayarlara dön</button>
       </div>
     </div>
     <input type="file" id="dosya" accept=".json,application/json" hidden>
@@ -338,12 +338,12 @@
         <div class="ozel" id="kisayol-panel" hidden>
           <div class="secenekler" role="group" aria-label="Birlikte basılacak tuşlar" id="kisayol-mod"></div>
           <input id="kisayol-tus" readonly placeholder="Buraya tıkla, tuşa bas" aria-label="Kısayolun tuşu">
-          <button class="dugme ana" id="kisayol-ata">Ata</button>
+          <button class="dugme ana" id="kisayol-ata">Seçili tuşa ata</button>
         </div>
         <div class="ozel" id="makro-panel" hidden>
           <textarea id="makro-metin" rows="2" maxlength="700" placeholder="Tuşa basınca yazılacak metin, örneğin e-posta adresin" aria-label="Makro metni" aria-describedby="makro-notu"></textarea>
           <button class="dugme ana" id="makro-ata">Seçili tuşa ata</button>
-          <p class="ipucu" id="makro-notu">Bilgisayarın Türkçe Q'ya ayarlı ve Caps Lock kapalıyken doğru yazar. Şifre koyma, klavyeyi kullanan herkes görebilir.</p>
+          <p class="ipucu" id="makro-notu">Bilgisayarın Türkçe Q'ya ayarlı ve Caps Lock kapalıyken doğru yazar. Şifre yazma, klavyeyi kullanan herkes görebilir.</p>
         </div>
         <div id="gorevler"></div>
       </div>
@@ -352,7 +352,7 @@
     <div class="panel" id="isik-panel" role="tabpanel" aria-labelledby="sekme-isik" hidden>
       <div class="ayarlar">
       <div class="ayar"><label for="efekt">Efekt</label><select id="efekt"></select></div>
-      <div class="ayar" id="renk-satiri"><label for="renk">Renk</label><span><input type="color" id="renk" aria-describedby="renk-ipucu"> <span class="ipucu" id="renk-ipucu">Koyuluğu parlaklıktan ayarla</span></span></div>
+      <div class="ayar" id="renk-satiri"><label for="renk">Renk</label><span><input type="color" id="renk" aria-describedby="renk-ipucu"> <span class="ipucu" id="renk-ipucu">Daha koyu ton için parlaklığı azalt</span></span></div>
       <div class="ayar"><label for="parlaklik">Parlaklık</label><input type="range" id="parlaklik" min="0" max="103"><output id="parlaklik-deger"></output></div>
       <div class="ayar"><label for="hiz">Hız</label><input type="range" id="hiz" min="0" max="255"><output id="hiz-deger"></output></div>
       <p class="ipucu" id="gokkusagi-notu" hidden></p>
@@ -378,8 +378,8 @@
       <div id="gorunum-isi" class="gorunum" hidden>
         <h2 id="isi-baslik"></h2><p id="isi-metin"></p>
         <div class="olcek" aria-hidden="true"><span>Az</span><i></i><span>Çok</span></div>
-        <p class="ipucu">Yalnızca hangi tuşa kaç kez bastığın sayılır; sırası ve yazdıkların tutulmaz, veri bu bilgisayardan çıkmaz. Uygulama açık ve klavye kabloluyken sayar.</p>
-        <button class="dugme ana" id="isi-ac"></button> <button class="dugme" id="isi-sil">Sayıları sil</button>
+        <p class="ipucu">Yalnızca hangi tuşa kaç kez bastığın sayılır; sırası ve yazdıkların tutulmaz, veri bu bilgisayardan çıkmaz. Uygulama açık ve klavye kabloyla bağlıyken sayar.</p>
+        <button class="dugme ana" id="isi-ac"></button> <button class="dugme" id="isi-sil">Sayıları sıfırla</button>
       </div>
       <div id="gorunum-rehber" class="gorunum" hidden>
         <h2>Fn kısayolların</h2>
@@ -825,7 +825,7 @@ $('dosya').onchange = async () => {
 };
 $('ilke-don').onclick = (e) => {
   menudenSec(e);
-  yap(async () => { await isikBosalt(); await via.profilYukle(ilk); }, 'İlk yedeğe dönüldü. Vazgeçersen Geri al.');
+  yap(async () => { await isikBosalt(); await via.profilYukle(ilk); }, 'İlk bağlantıdaki ayarlara dönüldü. Vazgeçersen Geri al.');
 };
 
 /* ---------- başlangıç ---------- */

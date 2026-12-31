@@ -57,7 +57,7 @@ function studyoKur() {
   const yazi = Object.assign(document.createElement('input'), { id: 'yazi', maxLength: 4, placeholder: 'Luna', autocomplete: 'off' });
   yazi.setAttribute('aria-label', T('Tuşlara yazı yaz, en çok 4 harf'));
   yazi.oninput = () => hazirUygula(yaziDuzeni(yazi.value, studyo.renk));
-  $('hazirlar').append(el('label', { className: 'yazi-alani' }, T('Yazı yaz'), yazi));
+  $('hazirlar').append(el('label', { className: 'yazi-alani' }, T('Işıkla yaz'), yazi));
 
   $('studyo-ac').onclick = () => studyoAc();
   $('aktar').onclick = () => (studyo.asama === 'son' ? asamaGec('sec') : aktar());
@@ -404,19 +404,19 @@ function studyoCiz() {
   YERLESIM.find((t) => t.satir === 0 && t.sutun === DUGME_YERI).el.classList.toggle('cagiran', asama === 'basla' || asama === 'kapat' || bitti);
 
   const [baslik, metin, ...degerler] = {
-    sec: ['Işıkla boya', 'Renk seç, tuşlara tıkla ya da basılı tutup sürükle. Aynı renge yeniden tıklarsan söner.'],
+    sec: ['Işıkla boya', 'Renk seç, tuşlara tıkla ya da basılı tutup sürükle. Bir tuşa aynı renkle yeniden tıklarsan söner.'],
     hazir: ['Klavye hazırlanıyor', 'Bir saniye.'],
     basla: ['Klavyedeki ayar düğmesine bas', 'Klavyenin sağ üstündeki yuvarlak düğme. Tüm ışıklar söner, klavyedeki eski tuş renkleri silinir.'],
     bas: bitti
       ? ['Hepsi tamam, ayar düğmesine bir kez daha bas', 'Renkler klavyeye kaydedilir ve tuşlar yeniden yazı yazar.']
-      : ['Tuşlara üstündeki sayı kadar bas', '{0} tuş, {1} basış kaldı. Sol üstteki küçük harf tuşun adı. Klavye bu sırada yazmaz. Erken bitirmek için yuvarlak düğmeye bas; o ana kadarki renkler kaydedilir.', kalanTus, kalanBasis],
+      : ['Klavyende, burada beyaz görünen tuşlara üstlerindeki sayı kadar bas', '{0} tuş, {1} basış kaldı. Köşedeki küçük işaret hangi tuş olduğunu gösterir. Klavye bu sırada yazmaz. Erken bitirmek için klavyenin sağ üstündeki yuvarlak düğmeye bas; o ana kadarki renkler kaydedilir.', kalanTus, kalanBasis],
     kurtar: ['Klavyende bir harfe bas', 'Son aktarma yarıda kalmış. Klavyenin yazıp yazmadığına bakıp düzelteceğim.'],
     kapat: ['Ayar düğmesine bir kez bas', 'Klavye hâlâ renk kaydında, bu yüzden yazmıyor. Düğme kaydı bitirir.'],
     son: studyo.eksik
       ? ['Yarım kaydedildi', '{0} tuş istediğin renkte değil. Aynı düzeni yeniden aktarabilirsin.', studyo.eksik]
       : ['Renkler klavyende', 'Uygulama kapalıyken de kalır. Klavyen ekrandan farklı görünüyorsa yeniden aktar.'],
   }[asama];
-  const aciklama = T(metin, ...degerler) + (asama === 'sec' && toplam ? ' ' + T('Aktarırken klavyede toplam {0} kez basacaksın.', toplam) : '');
+  const aciklama = T(metin, ...degerler) + (asama === 'sec' && toplam ? ' ' + T('Renkler klavyeye tuşlara basarak kaydedilir: her renk için altındaki sayı kadar, toplam {0} basış.', toplam) : '');
   if ($('studyo-baslik').textContent !== T(baslik)) $('studyo-baslik').textContent = T(baslik);
   if ($('studyo-metin').textContent !== aciklama) $('studyo-metin').textContent = aciklama;
 

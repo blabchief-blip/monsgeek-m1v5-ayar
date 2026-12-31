@@ -218,7 +218,7 @@ test('tuş adları Türkçe Q ve anlaşılır', () => {
 
 test('görev listesi güvenli, adlı ve tekrarsız', () => {
   const kodlar = GRUPLAR.flatMap((g) => g.kodlar);
-  assert.deepEqual(GRUPLAR.map((g) => g.ad), ['Harf/Rakam', 'Türkçe', 'Medya', 'Fare', 'Sistem', 'Kapalı']);
+  assert.deepEqual(GRUPLAR.map((g) => g.ad), ['Harf/Rakam', 'Türkçe', 'Medya/Işık', 'Fare', 'Sistem', 'Kapalı']);
   assert.ok(!kodlar.includes(0x7c00) && !kodlar.includes(0x7c03));
   for (const g of GRUPLAR) assert.equal(new Set(g.kodlar).size, g.kodlar.length);
   for (const k of kodlar) assert.ok(!ad(k).startsWith('0x'), `adsız görev ${k.toString(16)}`);
