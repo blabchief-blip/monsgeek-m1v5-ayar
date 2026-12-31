@@ -225,6 +225,7 @@
   .studyo .tus.sayili { --govde: #e9e6df; --duvar: #e9e6df; }
   .studyo .tus.sayili span { padding: 0.95cqw 0 0 0.95cqw; line-height: 1; color: #111214; font-size: 2.5cqw; font-weight: 700; font-variant-numeric: tabular-nums; }
   .studyo .tus.sayili span::before { content: attr(data-harf); position: absolute; left: 0.42cqw; top: 0.2cqw; font-size: 1.36cqw; font-weight: 700; color: #2b2925; }
+  .studyo .tus.sayili span:is([data-harf='↑'], [data-harf='↓'], [data-harf='←'], [data-harf='→'])::before { top: -0.25cqw; font-size: 2cqw; }
   .studyo .tus.degisti::after { content: none; }
   .studyo .tus.cagiran span { background: #f4f2ed; }
   .studyo .tus.cagiran::after {
@@ -246,6 +247,7 @@
   .ampul[aria-pressed="true"] b { background: color-mix(in srgb, var(--renk) 82%, #fff 6%); box-shadow: 0 0 0 3px #060607, 0 0 0 5px #fff, 0 10px 30px 2px color-mix(in srgb, var(--renk) 70%, transparent); }
   .eylemler { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
   #hazirlar:not([hidden]) { display: contents; }
+  #hazirlar .sakin { margin-left: 14px; background: none; color: var(--soluk); }
   #studyo-cik { margin-left: 22px; }
   .aktariyor #studyo-cik { margin-left: 0; }
 
@@ -341,7 +343,7 @@
           <button class="dugme ana" id="kisayol-ata">Seçili tuşa ata</button>
         </div>
         <div class="ozel" id="makro-panel" hidden>
-          <textarea id="makro-metin" rows="2" maxlength="700" placeholder="Tuşa basınca yazılacak metin, örneğin e-posta adresin" aria-label="Makro metni" aria-describedby="makro-notu"></textarea>
+          <textarea id="makro-metin" rows="2" maxlength="700" placeholder="Tuşa basınca yazılacak metin, örneğin e-posta adresin" aria-label="Yazılacak metin" aria-describedby="makro-notu"></textarea>
           <button class="dugme ana" id="makro-ata">Seçili tuşa ata</button>
           <p class="ipucu" id="makro-notu">Bilgisayarın Türkçe Q'ya ayarlı ve Caps Lock kapalıyken doğru yazar. Şifre yazma, klavyeyi kullanan herkes görebilir.</p>
         </div>
@@ -359,7 +361,7 @@
       <p class="ipucu" id="basinca" hidden>Bu efekt basınca yanar. Klavyende bir tuşa bas, burada da görürsün.</p>
       </div>
       <div class="sahneler">
-      <button class="studyo-giris" id="muzik-ac"><span>Müzikle dans ettir</span><span aria-hidden="true" class="cubuklar"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></button>
+      <button class="studyo-giris" id="muzik-ac"><span>Müzik ya da ekranla dans ettir</span><span aria-hidden="true" class="cubuklar"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></button>
       <button class="studyo-giris" id="studyo-ac"><span>Tuşları tek tek boya</span><span aria-hidden="true" id="giris-isiklari"></span></button>
       </div>
     </div>
@@ -378,7 +380,7 @@
       <div id="gorunum-isi" class="gorunum" hidden>
         <h2 id="isi-baslik"></h2><p id="isi-metin"></p>
         <div class="olcek" aria-hidden="true"><span>Az</span><i></i><span>Çok</span></div>
-        <p class="ipucu">Yalnızca hangi tuşa kaç kez bastığın sayılır; sırası ve yazdıkların tutulmaz, veri bu bilgisayardan çıkmaz. Uygulama açık ve klavye kabloyla bağlıyken sayar.</p>
+        <p class="ipucu">Yalnızca hangi tuşa kaç kez bastığın sayılır; sırası ve yazdıkların tutulmaz, veri bu bilgisayardan çıkmaz. Sayım yalnızca uygulama açık ve klavye kabloyla bağlıyken yapılır.</p>
         <button class="dugme ana" id="isi-ac"></button> <button class="dugme" id="isi-sil">Sayıları sıfırla</button>
       </div>
       <div id="gorunum-rehber" class="gorunum" hidden>
@@ -658,7 +660,7 @@ function gorevleriCiz(kod) {
   const aranan = $('ara').value.trim();
   for (const b of $('gruplar').children) b.setAttribute('aria-pressed', !aranan && b.textContent === T(grup));
   $('kisayol-panel').hidden = aranan || grup !== 'Kısayol';
-  $('makro-panel').hidden = aranan || grup !== 'Makro';
+  $('makro-panel').hidden = aranan || grup !== 'Hazır metin';
   if (!aranan && OZEL_GRUPLAR[grup]) return OZEL_GRUPLAR[grup](kod);
   const kodlar = aranan ? ara(aranan) : GRUPLAR.find((g) => g.ad === grup).kodlar;
   const kisayollar = aranan ? kisayolAra(aranan) : [];
@@ -695,7 +697,7 @@ function isikOnizle() {
   $('basinca').hidden = !basincaMi(e);
   $('gokkusagi-notu').hidden = e < 12 || e > 22 || e === 20;
   $('gokkusagi-notu').textContent = T(renktenHs($('renk').value)[1] > 60
-    ? 'Bu efekt tüm renkleri dolaşır. Seçtiğin renk yalnızca ne kadar canlı yanacağını belirler.'
+    ? 'Bu efekt tüm renkleri sırayla gösterir. Seçtiğin renk ne kadar soluksa ışıklar da o kadar soluk yanar.'
     : 'Renk beyazken bu efekt de beyaz yanar. Gökkuşağı için canlı bir renk seç.');
   isigiAyarla();
 }

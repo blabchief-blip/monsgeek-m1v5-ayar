@@ -13,16 +13,16 @@
     'Değiştirmek istediğin tuşa tıkla': 'Click the key you want to change', 'Düğme hareketi': 'Knob action', 'Sola çevir': 'Turn left', 'Sağa çevir': 'Turn right', Bas: 'Press',
     'Bu kısayol klavyedeki tüm ayarları siler. Kapatmak için "Kapalı" görevini seç.': 'This shortcut erases every setting on the keyboard. Choose "Off" to disable it.',
     'Görev ara': 'Search actions', 'Görev grubu': 'Action group', 'Birlikte basılacak tuşlar': 'Keys to hold', 'Kısayolun tuşu': 'Shortcut key',
-    'Buraya tıkla, tuşa bas': 'Click here, press a key', 'Makro metni': 'Macro text', 'Seçili tuşa ata': 'Assign to selected key',
+    'Buraya tıkla, tuşa bas': 'Click here, press a key', 'Yazılacak metin': 'Macro text', 'Seçili tuşa ata': 'Assign to selected key',
     'Tuşa basınca yazılacak metin, örneğin e-posta adresin': 'Text to type when the key is pressed, such as your e-mail address',
     'Bilgisayarın Türkçe Q\'ya ayarlı ve Caps Lock kapalıyken doğru yazar. Şifre yazma, klavyeyi kullanan herkes görebilir.':
       'Types correctly when your computer is set to Turkish Q and Caps Lock is off. Do not store passwords: anyone using the keyboard can see them.',
     Efekt: 'Effect', Renk: 'Colour', Parlaklık: 'Brightness', Hız: 'Speed', 'Daha koyu ton için parlaklığı azalt': 'Use brightness to make it darker',
     'Bu efekt basınca yanar. Klavyende bir tuşa bas, burada da görürsün.': 'This effect lights up on key presses. Press a key on your keyboard to see it here too.',
-    'Müzikle dans ettir': 'Dance to music', 'Tuşları tek tek boya': 'Paint keys one by one',
+    'Müzik ya da ekranla dans ettir': 'Dance to music', 'Tuşları tek tek boya': 'Paint keys one by one',
     Görünüm: 'View', 'Tuş testi': 'Key test', 'Isı haritası': 'Heat map', 'Fn rehberi': 'Fn guide', Denendi: 'Tested', 'Çift basıyor': 'Double-types', 'Şu an basılı': 'Pressed now',
     'Baştan başla': 'Start over', Az: 'Few', Çok: 'Many', 'Sayıları sıfırla': 'Clear counts', 'Fn kısayolların': 'Your Fn shortcuts', Yazdır: 'Print',
-    'Yalnızca hangi tuşa kaç kez bastığın sayılır; sırası ve yazdıkların tutulmaz, veri bu bilgisayardan çıkmaz. Uygulama açık ve klavye kabloyla bağlıyken sayar.':
+    'Yalnızca hangi tuşa kaç kez bastığın sayılır; sırası ve yazdıkların tutulmaz, veri bu bilgisayardan çıkmaz. Sayım yalnızca uygulama açık ve klavye kabloyla bağlıyken yapılır.':
       'Only the number of presses per key is counted. Neither the order nor what you type is kept, and the data never leaves this computer. Counting works while the app is open and the keyboard is connected by cable.',
     'Müzikle dans': 'Dance to music', 'Klavyen dans ediyor': 'Your keyboard is dancing', 'Işığın kaynağı': 'Light source', 'Sese göre': 'By sound', 'Ekran rengine göre': 'By screen colour', Durdur: 'Stop',
     'Işık stüdyosu': 'Light studio', 'Işık rengi': 'Light colour', 'Hazır düzenler': 'Presets', Çık: 'Exit', 'Klavyeye aktar': 'Send to keyboard',
@@ -42,18 +42,18 @@
     'Bu göreve izin verilmiyor.': 'This action is not allowed.', 'Geçersiz ışık değeri.': 'Invalid light value.',
     'Bu dosya bu klavyeye ait geçerli bir profil değil.': 'This file is not a valid profile for this keyboard.',
     'Bu profilde tanınmayan bir görev var, güvenlik için yüklenmedi.': 'This profile contains an unknown action, so it was not loaded for safety.',
-    'Makrolar klavyeye sığmıyor. Metni kısalt ya da kullanmadığın bir makroyu sil.': 'The macros do not fit on the keyboard. Shorten the text or delete a macro you do not use.',
+    'Hazır metinler klavyeye sığmıyor. Metni kısalt ya da kullanmadığın birini sil.': 'The macros do not fit on the keyboard. Shorten the text or delete a macro you do not use.',
 
     // Tuşlar
     'Fn tuşunu değiştirirsen Fn kısayollarına ulaşamayabilirsin. Devam edilsin mi?': 'If you change the Fn key, you may lose access to the Fn shortcuts. Continue?',
     'Ayar düğmesi': 'Knob', '{0} tuşu, görevi: {1}': '{0} key, action: {1}', '{0} tuşu': '{0} key', 'Şu anki görevi: {0}': 'Current action: {0}', 'Bu adla bir görev yok.': 'No action has this name.',
-    'Harf/Rakam': 'Letters/digits', Türkçe: 'Turkish', 'Medya/Işık': 'Media', Fare: 'Mouse', Sistem: 'System', Kapalı: 'Off', Kısayol: 'Shortcut', Makro: 'Macro',
-    'Başka programın makrosu': 'Macro from another program', '{0}, boş': '{0}, empty', 'Makro {0}': 'Macro {0}', 'Makro {0} sil': 'Delete macro {0}', Sil: 'Delete',
-    'Henüz makro yok. Yukarıya metni yaz, seçili tuşa ata.': 'No macros yet. Type the text above and assign it to the selected key.',
-    '16 makro yuvası da dolu. Kullanmadığın birini sil.': 'All 16 macro slots are in use. Delete one you do not need.', 'Makro silindi. Vazgeçersen Geri al.': 'Macro deleted. Use Undo to go back.',
+    'Harf / Rakam': 'Letters/digits', Türkçe: 'Turkish', 'Medya / Işık': 'Media', Fare: 'Mouse', Sistem: 'System', Kapalı: 'Off', Kısayol: 'Shortcut', 'Hazır metin': 'Macro',
+    'Başka programın makrosu': 'Macro from another program', '{0}, boş': '{0}, empty', 'Metin {0}': 'Macro {0}', 'Metin {0} sil': 'Delete macro {0}', Sil: 'Delete',
+    'Henüz hazır metin yok. Yukarıya metni yaz, seçili tuşa ata.': 'No macros yet. Type the text above and assign it to the selected key.',
+    '16 hazır metin yeri de dolu. Kullanmadığın birini sil.': 'All 16 macro slots are in use. Delete one you do not need.', 'Hazır metin silindi. Vazgeçersen Geri al.': 'Macro deleted. Use Undo to go back.',
     '"{0}" karakteri klavyeden yazılamıyor.': 'The keyboard cannot type the character "{0}".',
-    'İçeriği okunamayan makro (tuş kombinasyonu olabilir)': 'Unreadable macro (it may be a key combination)', '… ve {0} makro daha': '… and {0|more macro|more macros}',
-    'Bu dosyada {0} yeni makro var. Atandığı tuşa basınca bilgisayarına kendiliğinden yazı yazar ve komut çalıştırabilir:':
+    'İçeriği okunamayan kayıt (tuş kombinasyonu olabilir)': 'Unreadable macro (it may be a key combination)', '… ve {0} tane daha': '… and {0|more macro|more macros}',
+    'Bu dosyada {0} yeni hazır metin (makro) var. Atandığı tuşa basınca bilgisayarına kendiliğinden yazı yazar ve komut çalıştırabilir:':
       'This file contains {0|new macro|new macros}. When its key is pressed, a macro types on your computer by itself and can run commands:',
     'Yalnızca güvendiğin birinin dosyasını yükle. Devam edilsin mi?': 'Only load files from someone you trust. Continue?',
 
@@ -63,7 +63,7 @@
     '"{0}" profili silinsin mi? Klavyedeki ayarlar değişmez.': 'Delete the profile "{0}"? The settings on the keyboard will not change.',
 
     // Işık
-    'Bu efekt tüm renkleri dolaşır. Seçtiğin renk yalnızca ne kadar canlı yanacağını belirler.': 'This effect cycles through all colours. The colour you pick only sets how vivid it is.',
+    'Bu efekt tüm renkleri sırayla gösterir. Seçtiğin renk ne kadar soluksa ışıklar da o kadar soluk yanar.': 'This effect cycles through all colours. The colour you pick only sets how vivid it is.',
     'Renk beyazken bu efekt de beyaz yanar. Gökkuşağı için canlı bir renk seç.': 'With white selected, this effect is white too. Pick a vivid colour to get the rainbow.',
     'Bilgisayarında bir şey çal. Baslar parlatır, melodi rengi değiştirir. Klavyende tüm tuşlar birlikte yanar.':
       'Play something on your computer. Bass makes the light brighter and the melody changes its colour. All keys on your keyboard light up together.',
@@ -75,12 +75,12 @@
     Oyun: 'Gaming', 'Türkçe harfler': 'Turkish letters', 'F tuşları': 'F keys', Temizle: 'Clear', 'Işıkla yaz': 'Spell a word', 'Tuşlara yazı yaz, en çok 4 harf': 'Write on the keys, up to 4 letters',
     '{0} basış': '{0|press|presses}', '{0} tuşu, {1} basış kaldı': '{0} key, {1|press|presses} left', '{0} tuşu, {1}': '{0} key, {1}',
     'Işıkla boya': 'Paint with light', 'Renk seç, tuşlara tıkla ya da basılı tutup sürükle. Bir tuşa aynı renkle yeniden tıklarsan söner.': 'Pick a colour, then click keys or drag across them. Click again with the same colour to turn a key off.',
-    'Renkler klavyeye tuşlara basarak kaydedilir: her renk için altındaki sayı kadar, toplam {0} basış.': 'To save it, you\'ll press the lit keys on your keyboard, {0|press|presses} in total. Each colour takes the number of presses shown below.',
+    'Aktarırken renkler, klavyendeki tuşlara basarak kaydedilir: boyalı her tuşa, renginin altındaki sayı kadar. Toplam {0} basış.': 'To save it, you\'ll press the lit keys on your keyboard, {0|press|presses} in total. Each colour takes the number of presses shown below.',
     'Klavye hazırlanıyor': 'Preparing the keyboard', 'Bir saniye.': 'One moment.', 'Klavyedeki ayar düğmesine bas': 'Press the knob on the keyboard',
     'Klavyenin sağ üstündeki yuvarlak düğme. Tüm ışıklar söner, klavyedeki eski tuş renkleri silinir.': 'The round knob at the top right of the keyboard. All lights go out and the old key colours are erased.',
     'Hepsi tamam, ayar düğmesine bir kez daha bas': 'All done, press the knob once more', 'Renkler klavyeye kaydedilir ve tuşlar yeniden yazı yazar.': 'The colours are saved to the keyboard and the keys type again.',
     'Klavyende, burada beyaz görünen tuşlara üstlerindeki sayı kadar bas': 'On your keyboard, press the keys shown in white above, as many times as the number on each',
-    '{0} tuş, {1} basış kaldı. Köşedeki küçük işaret hangi tuş olduğunu gösterir. Klavye bu sırada yazmaz. Erken bitirmek için klavyenin sağ üstündeki yuvarlak düğmeye bas; o ana kadarki renkler kaydedilir.':
+    '{0} tuş, {1} basış kaldı. Köşedeki küçük işaret hangi tuş olduğunu gösterir. Klavye bu sırada yazmaz. İstediğin an bitirmek için klavyenin sağ üstündeki yuvarlak düğmeye bas; o ana kadarki renkler kaydedilir.':
       '{0|key|keys}, {1|press|presses} left. The small label in each key\'s corner shows which key it is. Your keys won\'t type while you do this. Press the round knob to finish early; the colours so far are saved.',
     'Klavyende bir harfe bas': 'Press a letter on your keyboard', 'Son aktarma yarıda kalmış. Klavyenin yazıp yazmadığına bakıp düzelteceğim.': 'The last transfer was interrupted. This checks whether the keyboard is typing and fixes it.',
     'Ayar düğmesine bir kez bas': 'Press the knob once', 'Klavye hâlâ renk kaydında, bu yüzden yazmıyor. Düğme kaydı bitirir.': 'The keyboard is still recording colours, so it does not type. The knob ends the recording.',
@@ -112,7 +112,7 @@
     'Efekti hızlandır': 'Faster effect', 'Efekti yavaşlat': 'Slower effect', 'Pil durumu': 'Battery level', 'Kablosuz alıcı (2.4G)': '2.4G', 'Renk kaydı': 'Colour recording', 'WASD ile okların yerini değiştir': 'Swap WASD and arrows', 'Sağ Ctrl / Menü değiştir': 'Swap Right Ctrl / Menu',
     // Tuş üstü kısa adlar
     Kapat: 'Power', Sessiz: 'Mute', 'Ses +': 'Vol +', 'Ses −': 'Vol −', Sonraki: 'Next', Önceki: 'Prev', Oynat: 'Play', Müzik: 'Music', Hesap: 'Calc', Dosya: 'Files', Ara: 'Search', 'Ekran +': 'Scr +', 'Ekran −': 'Scr −',
-    Özel: 'Special', Kilit: 'Lock', Sıfırla: 'Reset', Canlı: 'Vivid', Soluk: 'Pale', 'Işık +': 'Light +', 'Işık −': 'Light −', 'Hız +': 'Fast', 'Hız −': 'Slow', Pil: 'Battery',
+    Özel: 'Special', Kilit: 'Lock', Çoklu: 'NKRO', Sıfırla: 'Reset', Canlı: 'Vivid', Soluk: 'Pale', 'Işık +': 'Light +', 'Işık −': 'Light −', 'Hız +': 'Fast', 'Hız −': 'Slow', Pil: 'Battery',
 
     // Hazır kısayollar
     Kopyala: 'Copy', Yapıştır: 'Paste', Kes: 'Cut', Yinele: 'Redo', 'Tümünü seç': 'Select all', Bul: 'Find', 'Ekran alıntısı': 'Snipping tool', 'Masaüstünü göster': 'Show desktop', 'Bilgisayarı kilitle': 'Lock computer',

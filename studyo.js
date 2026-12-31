@@ -50,6 +50,7 @@ function studyoKur() {
   });
   for (const [isim, duzen] of HAZIRLAR) {
     const b = Object.assign(document.createElement('button'), { className: 'dugme', textContent: T(isim) });
+    b.classList.toggle('sakin', isim === 'Temizle');
     b.onclick = () => hazirUygula(duzen);
     $('hazirlar').append(b);
   }
@@ -409,14 +410,14 @@ function studyoCiz() {
     basla: ['Klavyedeki ayar düğmesine bas', 'Klavyenin sağ üstündeki yuvarlak düğme. Tüm ışıklar söner, klavyedeki eski tuş renkleri silinir.'],
     bas: bitti
       ? ['Hepsi tamam, ayar düğmesine bir kez daha bas', 'Renkler klavyeye kaydedilir ve tuşlar yeniden yazı yazar.']
-      : ['Klavyende, burada beyaz görünen tuşlara üstlerindeki sayı kadar bas', '{0} tuş, {1} basış kaldı. Köşedeki küçük işaret hangi tuş olduğunu gösterir. Klavye bu sırada yazmaz. Erken bitirmek için klavyenin sağ üstündeki yuvarlak düğmeye bas; o ana kadarki renkler kaydedilir.', kalanTus, kalanBasis],
+      : ['Klavyende, burada beyaz görünen tuşlara üstlerindeki sayı kadar bas', '{0} tuş, {1} basış kaldı. Köşedeki küçük işaret hangi tuş olduğunu gösterir. Klavye bu sırada yazmaz. İstediğin an bitirmek için klavyenin sağ üstündeki yuvarlak düğmeye bas; o ana kadarki renkler kaydedilir.', kalanTus, kalanBasis],
     kurtar: ['Klavyende bir harfe bas', 'Son aktarma yarıda kalmış. Klavyenin yazıp yazmadığına bakıp düzelteceğim.'],
     kapat: ['Ayar düğmesine bir kez bas', 'Klavye hâlâ renk kaydında, bu yüzden yazmıyor. Düğme kaydı bitirir.'],
     son: studyo.eksik
       ? ['Yarım kaydedildi', '{0} tuş istediğin renkte değil. Aynı düzeni yeniden aktarabilirsin.', studyo.eksik]
       : ['Renkler klavyende', 'Uygulama kapalıyken de kalır. Klavyen ekrandan farklı görünüyorsa yeniden aktar.'],
   }[asama];
-  const aciklama = T(metin, ...degerler) + (asama === 'sec' && toplam ? ' ' + T('Renkler klavyeye tuşlara basarak kaydedilir: her renk için altındaki sayı kadar, toplam {0} basış.', toplam) : '');
+  const aciklama = T(metin, ...degerler) + (asama === 'sec' && toplam ? ' ' + T('Aktarırken renkler, klavyendeki tuşlara basarak kaydedilir: boyalı her tuşa, renginin altındaki sayı kadar. Toplam {0} basış.', toplam) : '');
   if ($('studyo-baslik').textContent !== T(baslik)) $('studyo-baslik').textContent = T(baslik);
   if ($('studyo-metin').textContent !== aciklama) $('studyo-metin').textContent = aciklama;
 

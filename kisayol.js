@@ -105,11 +105,11 @@
     if (!yeni.length) return null;
     const satirlar = yeni.map((m) => {
       const metin = makroOku(m);
-      return '• ' + (metin === null ? T('İçeriği okunamayan makro (tuş kombinasyonu olabilir)') : metin.replace(/\n/g, ' ⏎ ').slice(0, 120));
+      return '• ' + (metin === null ? T('İçeriği okunamayan kayıt (tuş kombinasyonu olabilir)') : metin.replace(/\n/g, ' ⏎ ').slice(0, 120));
     });
-    if (satirlar.length > 8) satirlar.splice(8, Infinity, T('… ve {0} makro daha', satirlar.length - 8));
+    if (satirlar.length > 8) satirlar.splice(8, Infinity, T('… ve {0} tane daha', satirlar.length - 8));
     return [
-      T('Bu dosyada {0} yeni makro var. Atandığı tuşa basınca bilgisayarına kendiliğinden yazı yazar ve komut çalıştırabilir:', yeni.length),
+      T('Bu dosyada {0} yeni hazır metin (makro) var. Atandığı tuşa basınca bilgisayarına kendiliğinden yazı yazar ve komut çalıştırabilir:', yeni.length),
       satirlar.join('\n'),
       T('Yalnızca güvendiğin birinin dosyasını yükle. Devam edilsin mi?'),
     ].join('\n\n');

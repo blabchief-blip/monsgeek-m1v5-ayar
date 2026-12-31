@@ -270,7 +270,7 @@
       return this.#islem(async () => {
         this.#hazirOl();
         const yeni = kirp(typeof bellek === 'function' ? bellek([...(await this.#oku('makro'))]) : bellek);
-        if (yeni.length >= this.#makroBoyu) throw new Error('Makrolar klavyeye sığmıyor. Metni kısalt ya da kullanmadığın bir makroyu sil.');
+        if (yeni.length >= this.#makroBoyu) throw new Error('Hazır metinler klavyeye sığmıyor. Metni kısalt ya da kullanmadığın birini sil.');
         await this.#uygula([['makro', null, yeni]]);
       });
     }

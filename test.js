@@ -218,7 +218,7 @@ test('tuş adları Türkçe Q ve anlaşılır', () => {
 
 test('görev listesi güvenli, adlı ve tekrarsız', () => {
   const kodlar = GRUPLAR.flatMap((g) => g.kodlar);
-  assert.deepEqual(GRUPLAR.map((g) => g.ad), ['Harf/Rakam', 'Türkçe', 'Medya/Işık', 'Fare', 'Sistem', 'Kapalı']);
+  assert.deepEqual(GRUPLAR.map((g) => g.ad), ['Harf / Rakam', 'Türkçe', 'Medya / Işık', 'Fare', 'Sistem', 'Kapalı']);
   assert.ok(!kodlar.includes(0x7c00) && !kodlar.includes(0x7c03));
   for (const g of GRUPLAR) assert.equal(new Set(g.kodlar).size, g.kodlar.length);
   for (const k of kodlar) assert.ok(!ad(k).startsWith('0x'), `adsız görev ${k.toString(16)}`);
@@ -461,7 +461,7 @@ test('kısayol kodu ve adı', () => {
   assert.equal(ad(0x0316), 'Ctrl + Shift + S');
   assert.equal(ad(0x0a16), 'Shift + Win + S');
   assert.equal(ad(0x1134), 'Sağ Ctrl + İ');
-  assert.equal(ad(0x7702), 'Makro 3');
+  assert.equal(ad(0x7702), 'Metin 3');
   assert.equal(tusKodu('KeyS'), 0x16);
   assert.equal(tusKodu('Quote'), 0x34);
   assert.equal(tusKodu('F5'), 0x3e);
@@ -646,7 +646,7 @@ test('profil uyarısı yalnızca yeni makroları gösterir, çözülemeyeni aç�
   assert.equal(makroUyarisi(eski, eski), null);
   assert.equal(makroUyarisi([], eski), null);
   const u = makroUyarisi(yeni, eski);
-  assert.match(u, /2 yeni makro/);
+  assert.match(u, /2 yeni hazır metin/);
   assert.match(u, /powershell/);
   assert.match(u, /okunamayan/);
   assert.ok(!u.includes('eski'));
@@ -689,6 +689,6 @@ test('İngilizcede tuş, kısayol ve makro adları da çevrilir', () => {
   } finally {
     dil.kod = 'tr';
   }
-  assert.equal(ad(0x7700), 'Makro 1');
+  assert.equal(ad(0x7700), 'Metin 1');
   assert.equal(T('{0} tuş kaldı', 1), '1 tuş kaldı');
 });

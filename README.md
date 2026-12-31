@@ -8,7 +8,7 @@ MonsGeek M1 V5 **VIA** (ANSI, `342D:E4C5`) klavyesi için sade ayar ekranı. Ara
 
 ## Özellikler
 
-- **Tuşlar:** görev atama, kısayollar, Türkçe Q'ya göre makrolar, ayar düğmesi, Fn katmanı
+- **Tuşlar:** görev atama, kısayollar, Türkçe Q'ya göre hazır metinler (makro), ayar düğmesi, Fn katmanı
 - **Işık:** 46 efektin canlı önizlemesi, renk, parlaklık, hız
 - **Tuşları tek tek boya:** ekranda boya ya da 4 harfe kadar yazı yaz, yönergeyle klavyeye aktar
 - **Müzikle dans:** ışık, çalan sese veya ekran rengine göre değişir

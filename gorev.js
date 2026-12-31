@@ -15,7 +15,7 @@ const depo = {
   },
 };
 const PROFIL_ANAHTARI = 'm1v5-profiller';
-const OZEL_GRUPLAR = { Kısayol: kisayolCiz, Makro: makroCiz };
+const OZEL_GRUPLAR = { Kısayol: kisayolCiz, 'Hazır metin': makroCiz };
 const el = (ad, ozellik = {}, ...cocuk) => {
   const e = Object.assign(document.createElement(ad), ozellik);
   e.append(...cocuk);
@@ -88,13 +88,13 @@ function makroCiz(kod) {
   $('makro-ata').disabled = !$('makro-metin').value;
   const satirlar = makroBol(via.durum.makro).flatMap((bayt, no) => {
     if (!bayt.length) return [];
-    const b = el('button', { className: 'gorev', onclick: () => ata(0x7700 + no) }, makroMetni(bayt), el('small', { textContent: T('Makro {0}', no + 1) }));
+    const b = el('button', { className: 'gorev', onclick: () => ata(0x7700 + no) }, makroMetni(bayt), el('small', { textContent: T('Metin {0}', no + 1) }));
     b.setAttribute('aria-pressed', kod === 0x7700 + no);
     const sil = el('button', { className: 'dugme', textContent: T('Sil'), onclick: () => makroSil(no) });
-    sil.setAttribute('aria-label', T('Makro {0} sil', no + 1));
+    sil.setAttribute('aria-label', T('Metin {0} sil', no + 1));
     return [el('div', { className: 'makro-satir' }, b, sil)];
   });
-  $('gorevler').replaceChildren(...(satirlar.length ? satirlar : [el('p', { className: 'bos', textContent: T('Henüz makro yok. Yukarıya metni yaz, seçili tuşa ata.') })]));
+  $('gorevler').replaceChildren(...(satirlar.length ? satirlar : [el('p', { className: 'bos', textContent: T('Henüz hazır metin yok. Yukarıya metni yaz, seçili tuşa ata.') })]));
 }
 
 function makroAta(metin) {
@@ -110,7 +110,7 @@ function makroAta(metin) {
         // Boş ama bir tuşa atanmış yuva, o tuşu da değiştirirdi; önce hiç kullanılmayan aranır.
         const bos = yuvalar.flatMap((y, i) => (y.length ? [] : [i]));
         no = bos.find((i) => ![...via.durum.tuslar, ...via.durum.dugme.flat()].includes(0x7700 + i)) ?? bos[0] ?? -1;
-        if (no < 0) throw new Error('16 makro yuvası da dolu. Kullanmadığın birini sil.');
+        if (no < 0) throw new Error('16 hazır metin yeri de dolu. Kullanmadığın birini sil.');
         yuvalar[no] = bayt;
         yeniMi = true;
       }
@@ -125,7 +125,7 @@ const makroSil = (no) => yap(() => via.makroYaz((bellek) => {
   const yuvalar = makroBol(bellek);
   yuvalar[no] = [];
   return makroBirlestir(yuvalar);
-}), 'Makro silindi. Vazgeçersen Geri al.');
+}), 'Hazır metin silindi. Vazgeçersen Geri al.');
 
 /* ---------- adlı profiller ---------- */
 
