@@ -16,7 +16,7 @@
     'Buraya tıkla, tuşa bas': 'Click here, press a key', Ata: 'Assign', 'Makro metni': 'Macro text', 'Seçili tuşa ata': 'Assign to selected key',
     'Tuşa basınca yazılacak metin, örneğin e-posta adresin': 'Text to type when the key is pressed, such as your e-mail address',
     'Türkçe Q ve Caps Lock kapalıyken doğru yazar. Şifre koyma, klavyeyi kullanan herkes görebilir.':
-      'Types correctly with the Turkish Q layout and Caps Lock off. Do not store passwords: anyone using the keyboard can see them.',
+      'Types correctly when your computer is set to Turkish Q and Caps Lock is off. Do not store passwords: anyone using the keyboard can see them.',
     Efekt: 'Effect', Renk: 'Colour', Parlaklık: 'Brightness', Hız: 'Speed', 'Koyuluğu parlaklıktan ayarla': 'Use brightness to make it darker',
     'Bu efekt basınca yanar. Klavyende bir tuşa bas, burada da görürsün.': 'This effect lights up on key presses. Press a key on your keyboard to see it here too.',
     'Müzikle dans ettir': 'Dance to music', 'Tuşları tek tek boya': 'Paint keys one by one',
@@ -75,13 +75,13 @@
     Oyun: 'Gaming', 'Türkçe harfler': 'Turkish letters', 'F tuşları': 'F keys', Temizle: 'Clear', 'Yazı yaz': 'Spell a word', 'Tuşlara yazı yaz, en çok 4 harf': 'Write on the keys, up to 4 letters',
     '{0} basış': '{0|press|presses}', '{0} tuşu, {1} basış kaldı': '{0} key, {1|press|presses} left', '{0} tuşu, {1}': '{0} key, {1}',
     'Işıkla boya': 'Paint with light', 'Renk seç, tuşlara tıkla ya da basılı tutup sürükle. Aynı renge yeniden tıklarsan söner.': 'Pick a colour, then click keys or drag across them. Click again with the same colour to turn a key off.',
-    'Aktarırken klavyede toplam {0} kez basacaksın.': 'To save it, you\'ll press the lit keys on your keyboard, {0|press|presses} in total.',
+    'Aktarırken klavyede toplam {0} kez basacaksın.': 'To save it, you\'ll press the lit keys on your keyboard, {0|press|presses} in total. Each colour takes the number of presses shown below.',
     'Klavye hazırlanıyor': 'Preparing the keyboard', 'Bir saniye.': 'One moment.', 'Klavyedeki ayar düğmesine bas': 'Press the knob on the keyboard',
     'Klavyenin sağ üstündeki yuvarlak düğme. Tüm ışıklar söner, klavyedeki eski tuş renkleri silinir.': 'The round knob at the top right of the keyboard. All lights go out and the old key colours are erased.',
     'Hepsi tamam, ayar düğmesine bir kez daha bas': 'All done, press the knob once more', 'Renkler klavyeye kaydedilir ve tuşlar yeniden yazı yazar.': 'The colours are saved to the keyboard and the keys type again.',
-    'Tuşlara üstündeki sayı kadar bas': 'On your keyboard, press each white key the number of times shown',
+    'Tuşlara üstündeki sayı kadar bas': 'On your keyboard, press the keys shown in white above, as many times as the number on each',
     '{0} tuş, {1} basış kaldı. Sol üstteki küçük harf tuşun adı. Klavye bu sırada yazmaz; bırakmak için klavyendeki yuvarlak düğmeye bas.':
-      '{0|key|keys}, {1|press|presses} left. The small label in each key\'s corner shows which key it is. Your keys won\'t type while you do this; press the round knob on your keyboard to stop.',
+      '{0|key|keys}, {1|press|presses} left. The small label in each key\'s corner shows which key it is. Your keys won\'t type while you do this. Press the round knob to finish early; the colours so far are saved.',
     'Klavyende bir harfe bas': 'Press a letter on your keyboard', 'Son aktarma yarıda kalmış. Klavyenin yazıp yazmadığına bakıp düzelteceğim.': 'The last transfer was interrupted. This checks whether the keyboard is typing and fixes it.',
     'Ayar düğmesine bir kez bas': 'Press the knob once', 'Klavye hâlâ renk kaydında, bu yüzden yazmıyor. Düğme kaydı bitirir.': 'The keyboard is still recording colours, so it does not type. The knob ends the recording.',
     'Yarım kaydedildi': 'Partly saved', '{0} tuş istediğin renkte değil. Aynı düzeni yeniden aktarabilirsin.': '{0|key does|keys do} not have the colour you chose. You can send the same design again.',
@@ -92,7 +92,7 @@
 
     // Klavyem
     'Tüm basış sayıları silinsin mi?': 'Delete all press counts?', 'Her tuşa bir kez bas': 'Press every key once', '{0} tuş kaldı': '{0|key|keys} left', 'Bütün tuşlar çalışıyor': 'All keys work',
-    'Tek basışta iki kez algılanan: {0}. Bir daha dene; tekrarlarsa anahtarını (switch) değiştir.': 'Registered twice from one press: {0}. Try again; if it repeats, replace the switch.',
+    'Tek basışta iki kez algılanan: {0}. Bir daha dene; tekrarlarsa anahtarını (switch) değiştir.': '{0} registered twice from a single press. Try again; if it happens again, replace the switch.',
     "Bastığın tuş burada yanar, denenen tuşlar yeşil kalır. Tek basışta iki kez algılanan olursa kırmızı olur. Çıkmak için Esc'ye iki kez bas.":
       'The key you press lights up here, and tested keys stay green. A key that registers twice from one press turns red. Press Esc twice to leave.',
     'Henüz sayım yok': 'Nothing counted yet', 'En çok: {0}.': 'Most used: {0}.', '{0} tarihinden beri.': 'Since {0}.',
