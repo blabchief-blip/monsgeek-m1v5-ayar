@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M1 V5 Ayar</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: dark;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    /* Tek görünüm: karanlık oda. Işık yalnızca klavyeden gelir. */
+    --zemin: #060607;
+    --yuzey: #17181b;
+    --cizgi: #303136;
+    --metin: #f2f1ee;
+    --soluk: #b3b1ab;
+    --vurgu: #fb923c;
+    --vurgu-ustu: #1b1c1e;
+    --tehlike: #f87171;
+  }
+  html { scrollbar-gutter: stable; overflow-y: auto; scrollbar-color: #3a3b40 transparent; } /* taşan ışığı pencere değil body kırpsın */
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  body {
+    /* Masa çok hafif aydınlık; kasanın gölgesi ancak böyle görünür. */
+    background: radial-gradient(ellipse 75% 60% at 50% 42%, #2a2b31, var(--zemin) 78%) no-repeat var(--zemin); color: var(--metin); min-height: 100dvh;
+    font: 15px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+
+  .sayfa { max-width: min(1180px, 138dvh); margin: 0 auto; padding: 20px 24px 14px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  h1 { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+  #baglanti { color: var(--soluk); margin-right: auto; }
+
+  .dugme {
+    background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 8px; padding: 7px 14px;
+    transition: transform 160ms var(--ease-out);
+  }
+  .dugme:active:not(:disabled) { transform: scale(0.97); }
+  .dugme:disabled { color: var(--soluk); opacity: 0.6; cursor: default; }
+  .ana:disabled { background: #2a2b2e !important; color: #a3a19c !important; opacity: 1 !important; }
+  .ana { background: #f4f2ed; color: #111214; border-color: transparent; font-weight: 600; padding: 10px 20px; }
+
+  .menu-kap { position: relative; }
+  #menu {
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; width: 300px; padding: 6px;
+    background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 12px;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+    transform-origin: top right; transform: scale(0.95); opacity: 0; visibility: hidden;
+    transition: transform 120ms var(--ease-out), opacity 120ms var(--ease-out), visibility 0s 120ms;
+  }
+  #menu.acik {
+    transform: none; opacity: 1; visibility: visible;
+    transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out), visibility 0s;
+  }
+  #menu.aninda { transition: none; }
+  #profil-listesi:not(:empty) { padding-bottom: 6px; }
+  .profil-satir { display: flex; }
+  .profil-satir button:first-child { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  #menu .profil-sil { width: auto; color: var(--soluk); }
+  #profil-formu { display: flex; gap: 6px; padding: 4px 4px 10px; margin-bottom: 6px; border-bottom: 1px solid var(--cizgi); }
+  #profil-adi { flex: 1; min-width: 0; padding: 7px 10px; border-radius: 7px; border: 1px solid var(--cizgi); background: var(--zemin); }
+  #menu .kaydet-dugmesi { width: auto; background: #f4f2ed; color: #111214; font-weight: 600; }
+  #menu .yuklu button:first-child { color: var(--vurgu); }
+  #menu button { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 7px; padding: 8px 10px; transition: transform 160ms var(--ease-out); }
+  #menu button:active { transform: scale(0.97); }
+
+  .gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ipucu { color: var(--soluk); }
+
+  #karsilama { max-width: 440px; margin: 16vh auto 0; text-align: center; }
+  #karsilama h2 { font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 10px; }
+  #karsilama p { color: var(--soluk); margin-bottom: 22px; }
+
+  .cubuk { position: relative; z-index: 1; display: flex; justify-content: center; gap: 16px; margin-bottom: 14px; }
+  .secenekler { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: #17181b; }
+  .secenekler button { border: 0; background: none; border-radius: 7px; padding: 6px 16px; color: var(--soluk); }
+  .secenekler [aria-selected="true"], .secenekler [aria-pressed="true"] {
+    background: #3a3b40; color: var(--metin); font-weight: 600;
+  }
+
+  /* Klavye: kasa ve tuş renkleri gerçek "Black Gradiant" modelinden. */
+  #kasa { background: linear-gradient(#1b1c20, #131417); border-radius: 14px; padding: 1.5%; box-shadow: 0 1px 0 #3a3b41 inset, 0 13px 0 -1px #0b0c0e, 0 14px 0 -1px #26272b, 0 24px 16px -4px #000, 0 60px 50px -16px #000; }
+  #plaka { position: relative; background: #040405; border-radius: 7px; padding: 0.5%; overflow: hidden; }
+  #sahne { position: relative; margin-top: -14px; transform: perspective(1700px) rotateX(16deg) scale(0.97); }
+  #masa { position: absolute; left: -30%; top: -60%; width: 160%; height: 220%; pointer-events: none; filter: blur(9px);
+    mask-image: radial-gradient(closest-side, #000 55%, transparent); }
+  #kasa { position: relative; }
+  #isik-ic { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #klavye { position: relative; container-type: inline-size; aspect-ratio: 16.75 / 6.5; }
+  /* Tuş başlığı: ::before eğimli gövde (kenarlık köşeleri kendiliğinden pahlanır), span üstteki çukur yüzey.
+     Gövde yarı saydamdır, alttaki ışık duvarlardan süzülür. */
+  .tus {
+    position: absolute; height: calc(100% / 6.5); padding: 0; border: 0; background: none;
+    font-size: 1.12cqw; font-weight: 550; line-height: 1.12;
+    --govde: color-mix(in srgb, var(--kapak) 17%, #101114); --duvar: var(--govde);
+  }
+  .tus::before {
+    content: ""; position: absolute; inset: 0.2cqw 0.24cqw 0.12cqw; border-radius: 0.62cqw; border-style: solid; border-width: 0.42cqw calc(0.62cqw - var(--px) * 0.3cqw) 1.12cqw calc(0.62cqw + var(--px) * 0.3cqw);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--duvar), #fff 20%) 92%, transparent)
+      color-mix(in srgb, color-mix(in srgb, var(--duvar), #000 42%) 70%, transparent)
+      color-mix(in srgb, color-mix(in srgb, var(--duvar), #000 58%) 88%, transparent)
+      color-mix(in srgb, color-mix(in srgb, var(--duvar), #000 24%) 70%, transparent);
+    background: var(--govde); box-shadow: 0 0.5cqw 0.6cqw -0.1cqw rgb(0 0 0 / 0.65);
+  }
+  .tus span {
+    position: absolute; inset: 0.46cqw calc(0.74cqw - var(--px) * 0.3cqw) 1.08cqw calc(0.74cqw + var(--px) * 0.3cqw); display: grid; place-items: center; text-align: center; padding: 0.1cqw; pointer-events: none;
+    border-radius: 0.62cqw; color: rgb(255 255 255 / 0.82); overflow: hidden; overflow-wrap: anywhere; hyphens: auto;
+    background: radial-gradient(130% 100% at 50% 0, rgb(0 0 0 / 0.34), transparent 72%), linear-gradient(color-mix(in srgb, var(--govde), #fff 3%), color-mix(in srgb, var(--govde), #fff 15%));
+    box-shadow: 0 0.09cqw 0 rgb(255 255 255 / 0.13), 0 0.12cqw 0.2cqw rgb(0 0 0 / 0.5) inset, 0 -0.07cqw 0 rgb(255 255 255 / 0.1) inset;
+  }
+  .tus::before, .tus span { transition: transform 110ms var(--ease-out); }
+  .tus:active::before, .tus.basik::before { transform: translateY(0.16cqw); transition-duration: 40ms; }
+  .tus:active span, .tus.basik span { transform: translateY(0.5cqw); transition-duration: 40ms; }
+  .tus.tek { font-size: 1.5cqw; }
+  .tus.uzun { font-size: 0.92cqw; }
+  .tus.devralan span { color: rgb(255 255 255 / 0.55); font-weight: 400; }
+  .fn .tus:not(.devralan):not(.donen):not([aria-pressed="true"]) span { color: #ffc58f; }
+  .tus.riskli { --govde: #7f1d1d; }
+  /* Klavyem sekmesinde durum (denendi, sıcak, atanmış) tuşun yüzeyini boyar. */
+  .tus.durumlu { --govde: color-mix(in srgb, var(--isik) var(--yogunluk, 46%), #14151a); }
+  .tus.durumlu span { color: #fff; }
+  .tus.durumlu.parlak span { color: #17181a; }
+  .tus[aria-pressed="true"] { z-index: 1; --govde: #fb923c; }
+  .tus[aria-pressed="true"] span { color: #17181a; }
+  .tus:focus-visible { outline: none; }
+  .tus:focus-visible span { outline: 0.24cqw solid #fff; }
+
+  /* Ayar düğmesi: tırtıklı metal silindir. */
+  .tus.donen::before, .tus.donen span { border-radius: 50%; }
+  .tus.donen::before {
+    inset: 0.1cqw 0.2cqw -0.3cqw; border: 0;
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.65), transparent 30%, rgb(255 255 255 / 0.14) 45%, transparent 62%, rgb(0 0 0 / 0.7)),
+      repeating-linear-gradient(90deg, #45474d 0 0.09cqw, #1b1c1f 0.09cqw 0.2cqw);
+    box-shadow: 0 0.8cqw 0.9cqw -0.2cqw rgb(0 0 0 / 0.8);
+  }
+  .tus.donen span {
+    inset: 0.05cqw 0.36cqw 0.67cqw;
+    background: conic-gradient(from 20deg, #3b3d42, #6a6d74, #2f3135, #5b5e64, #34363a, #70737a, #303236, #55585e, #3b3d42);
+    box-shadow: 0 0 0 0.12cqw #1a1b1e, 0 0.1cqw 0 0.12cqw rgb(255 255 255 / 0.2), 0 0 0.5cqw rgb(0 0 0 / 0.55) inset;
+  }
+  .tus.donen[aria-pressed="true"] span { background: conic-gradient(from 20deg, #fb923c, #ffc58f, #d97020, #ffb273, #e07a28, #ffc58f, #fb923c); }
+  .tus.degisti::after {
+    content: ""; position: absolute; right: 0.5cqw; top: 0.5cqw; width: 0.62cqw; height: 0.62cqw;
+    border-radius: 50%; background: #c2410c; box-shadow: 0 0 0 0.16cqw #fff;
+  }
+
+  .panel { position: relative; margin-top: 26px; }
+  .secili { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; gap: 10px 18px; min-height: 38px; margin-bottom: 14px; }
+  .secili h2 { font-size: 26px; font-weight: 650; letter-spacing: -0.02em; }
+  .secili p { color: var(--soluk); }
+  #uyari { color: var(--tehlike); flex-basis: 100%; }
+  .bul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; margin-bottom: 14px; }
+  #ara { flex: 1 1 200px; max-width: 280px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--cizgi); background: var(--yuzey); }
+  #gorevler { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; }
+  .gorev {
+    min-height: 40px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--cizgi); background: var(--yuzey);
+    transition: transform 160ms var(--ease-out);
+  }
+  .gorev:active { transform: scale(0.97); }
+  .gorev[aria-pressed="true"] { background: var(--vurgu); color: var(--vurgu-ustu); border-color: transparent; font-weight: 600; }
+  .gorev small { display: block; font-size: 12px; font-weight: 400; color: var(--soluk); }
+  .gorev[aria-pressed="true"] small { color: inherit; }
+  .ozel { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 16px; }
+  .ozel input, .ozel textarea { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--cizgi); background: var(--yuzey); }
+  #kisayol-tus { width: 210px; cursor: pointer; caret-color: transparent; }
+  #makro-metin { flex: 1 1 420px; resize: vertical; }
+  .ozel .ipucu { flex-basis: 100%; }
+  .makro-satir { display: flex; gap: 6px; grid-column: span 3; }
+  .makro-satir .gorev { flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere; }
+  .bos { color: var(--soluk); grid-column: 1 / -1; }
+
+  #isik-panel { max-width: 1040px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 560px) minmax(260px, 1fr); gap: 24px 56px; align-items: start; }
+  .ayarlar, .sahneler { display: grid; gap: 20px; }
+  .sahneler { gap: 12px; }
+  @media (max-width: 860px) { #isik-panel { grid-template-columns: minmax(0, 1fr); } }
+  .ayar { display: grid; grid-template-columns: 110px 1fr 52px; align-items: center; gap: 14px; }
+  .ayar output { color: var(--soluk); text-align: right; font-variant-numeric: tabular-nums; }
+  .ayar input[type="range"] { width: 100%; accent-color: var(--vurgu); }
+  .ayar select { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--cizgi); background: var(--yuzey); }
+  .ayar input[type="color"] { vertical-align: middle; margin-right: 8px; width: 72px; height: 36px; padding: 3px; border-radius: 8px; border: 1px solid var(--cizgi); background: var(--yuzey); }
+
+  /* Işık stüdyosu: oda kararır, tek ışık kaynağı klavye ve faredeki renktir. */
+  .studyo-giris { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; min-height: 82px; padding: 14px 20px; border-radius: 12px;
+    border: 1px solid #2c2d31; background: #101113; color: #f2f1ee; font-weight: 600; transition: transform 160ms var(--ease-out); }
+  .studyo-giris:active { transform: scale(0.98); }
+  .studyo-giris span:last-child { display: flex; gap: 7px; margin-left: auto; }
+  .studyo-giris i { width: 20px; height: 20px; border-radius: 5px; background: #1c1d20; box-shadow: 0 0 0 1.5px var(--renk), 0 3px 9px 1px color-mix(in srgb, var(--renk) 65%, transparent); }
+
+  body { overflow-x: clip; }
+  .studyo header { opacity: 0.55; margin-bottom: 8px; }
+  .studyo .sayfa { padding-bottom: 20px; }
+  .studyo .cubuk, .studyo #isik-panel { display: none; }
+  .studyo.muzik .tus { cursor: default; }
+  .cubuklar b { width: 6px; height: 22px; border-radius: 2px; background: #fb923c; transform-origin: bottom; }
+  .cubuklar b:nth-child(1) { transform: scaleY(0.35); } .cubuklar b:nth-child(2) { transform: scaleY(0.8); } .cubuklar b:nth-child(3) { transform: scaleY(0.55); }
+  .cubuklar b:nth-child(5) { transform: scaleY(0.7); } .cubuklar b:nth-child(6) { transform: scaleY(0.45); } .cubuklar b:nth-child(7) { transform: scaleY(0.25); }
+  .yazi-alani { display: flex; align-items: center; gap: 8px; margin-left: 10px; color: var(--soluk); cursor: text; }
+  #yazi { width: 92px; padding: 6px 2px; border: 0; border-bottom: 2px solid #6b6c73; border-radius: 0; background: none; color: var(--metin); text-transform: uppercase; letter-spacing: 0.12em; }
+  #yazi:focus { outline: none; border-color: var(--vurgu); }
+  #klavyem-panel { text-align: center; }
+  .gorunum { margin-top: 12px; }
+  .gorunum h2 { font-size: 30px; line-height: 1.15; font-weight: 650; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .gorunum p { max-width: 62ch; margin: 0 auto 12px; color: var(--soluk); text-wrap: pretty; }
+  .aciklama { font-size: 13px; }
+  .aciklama i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin: 0 6px 0 14px; vertical-align: -1px; }
+  .olcek { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--soluk); font-size: 13px; }
+  .olcek i { width: 180px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, rgb(20 31 140), rgb(26 140 204) 33%, rgb(242 191 38) 66%, rgb(255 31 13)); }
+  #rehber-liste { text-align: left; columns: 3 260px; column-gap: 32px; margin: 12px 0 18px; }
+  #rehber-liste div { break-inside: avoid; padding: 7px 0; border-bottom: 1px solid var(--cizgi); display: flex; justify-content: space-between; gap: 12px; }
+  #rehber-liste dd { text-align: right; color: var(--soluk); overflow-wrap: anywhere; }
+  kbd { font: inherit; font-weight: 600; padding: 2px 7px; border-radius: 5px; background: var(--yuzey); border: 1px solid var(--cizgi); }
+  .studyo .tus { cursor: crosshair; }
+  .studyo .tus.isikli:not(.sayili) { --govde: color-mix(in srgb, var(--isik) 40%, #101114); --duvar: color-mix(in srgb, var(--isik) 70%, #101114); }
+  .studyo .tus.isikli span {
+    color: color-mix(in srgb, var(--isik) 18%, #fff);
+    box-shadow: 0 0 0 0.08cqw color-mix(in srgb, var(--isik) 60%, transparent), 0 -0.7cqw 1.1cqw -0.6cqw var(--isik) inset, 0 0.12cqw 0.2cqw rgb(0 0 0 / 0.5) inset;
+  }
+  .studyo.aktariyor .tus { cursor: default; }
+  .studyo.aktariyor .tus:not(.sayili) span { color: rgb(255 255 255 / 0.24); }
+  .studyo .tus.sayili { --govde: #e9e6df; --duvar: #e9e6df; }
+  .studyo .tus.sayili span { padding: 0.95cqw 0 0 0.95cqw; line-height: 1; color: #111214; font-size: 2.5cqw; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .studyo .tus.sayili span::before { content: attr(data-harf); position: absolute; left: 0.42cqw; top: 0.2cqw; font-size: 1.36cqw; font-weight: 700; color: #2b2925; }
+  .studyo .tus.degisti::after { content: none; }
+  .studyo .tus.cagiran span { background: #f4f2ed; }
+  .studyo .tus.cagiran::after {
+    content: ""; position: absolute; inset: -0.5cqw; width: auto; height: auto; background: none; box-shadow: none; border-radius: 50%; border: 0.26cqw solid #fff; animation: cagir 1500ms var(--ease-out) infinite;
+  }
+  @keyframes cagir { from { transform: scale(0.86); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+
+  .sahne-paneli { position: relative; max-width: 860px; margin: 20px auto 0; text-align: center; color: #f2f1ee; }
+  .sahne-paneli h2 { font-size: 30px; line-height: 1.15; font-weight: 650; letter-spacing: -0.02em; text-wrap: balance; margin-bottom: 8px; }
+  .sahne-paneli p { color: #b3b1ab; max-width: 60ch; margin: 0 auto; text-wrap: pretty; }
+  #ampuller { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 18px; margin: 20px 0 0; }
+  .ampul { width: 74px; border: 0; background: none; padding: 0; color: #b3b1ab; font-size: 13px; line-height: 1.3; }
+  .ampul b { display: block; width: 54px; height: 54px; margin: 0 auto 10px; border-radius: 13px; background: #17181b;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--renk) 70%, #17181b), 0 6px 16px -2px color-mix(in srgb, var(--renk) 38%, transparent), 0 -14px 18px -14px var(--renk) inset;
+    transition: transform 160ms var(--ease-out); }
+  .ampul:focus-visible { outline: 1px solid #6b6c73; outline-offset: 7px; border-radius: 6px; }
+  .ampul:active b { transform: scale(0.94); }
+  .ampul[aria-pressed="true"] { color: #fff; font-weight: 600; }
+  .ampul[aria-pressed="true"] b { background: color-mix(in srgb, var(--renk) 82%, #fff 6%); box-shadow: 0 0 0 3px #060607, 0 0 0 5px #fff, 0 10px 30px 2px color-mix(in srgb, var(--renk) 70%, transparent); }
+  .eylemler { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+  #hazirlar:not([hidden]) { display: contents; }
+  #studyo-cik { margin-left: 22px; }
+  .aktariyor #studyo-cik { margin-left: 0; }
+
+  #bildirim {
+    position: fixed; left: 24px; bottom: 24px; pointer-events: none; z-index: 10; max-width: min(340px, calc(100vw - 48px)); padding: 11px 18px;
+    border-radius: 10px; background: #ececea; color: #1b1c1e;
+    transform: none; opacity: 1; transition: transform 400ms ease, opacity 400ms ease;
+  }
+  @starting-style { #bildirim { transform: translateY(100%); opacity: 0; } }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dugme:not(.ana):not(:disabled), .gorev, #menu button { transition: transform 160ms var(--ease-out), background-color 120ms ease; }
+    .dugme:not(.ana):not(:disabled):hover, .gorev:not([aria-pressed="true"]):hover, #menu button:not(.kaydet-dugmesi):hover { background-color: #2e2f33; }
+    .secenekler button:hover { color: var(--metin); }
+  }
+  @media print {
+    body { background: #fff !important; }
+    :root { color-scheme: light; --zemin: #fff; --yuzey: #fff; --cizgi: #bbb; --metin: #000; --soluk: #333; }
+    header, .cubuk, #sahne, #klavyem-gorunum, #yazdir, #bildirim { display: none !important; }
+    #rehber-liste dd { color: #333; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dugme, .gorev, #menu, #menu.acik, #menu button { transform: none !important; }
+    #menu, #menu.acik, #bildirim { transition: opacity 150ms ease; }
+    @starting-style { #bildirim { transform: none; } }
+    .tus.cagiran::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header>
+    <h1>M1 V5</h1>
+    <span id="baglanti" role="status">Bağlı değil</span>
+    <button class="dugme" id="geri" hidden title="Ctrl+Z">Geri al</button>
+    <div class="menu-kap" id="profiller" hidden>
+      <button class="dugme" id="menu-ac" aria-expanded="false" aria-controls="menu">Profiller</button>
+      <div id="menu">
+        <div id="profil-listesi"></div>
+        <form id="profil-formu">
+          <input id="profil-adi" maxlength="24" placeholder="Şu anki ayarlara ad ver" aria-label="Profil adı" autocomplete="off">
+          <button class="kaydet-dugmesi">Kaydet</button>
+        </form>
+        <button id="kaydet">Profili dosyaya kaydet</button>
+        <button id="yukle">Dosyadan profil yükle</button>
+        <button id="ilke-don">İlk yedeğe dön</button>
+      </div>
+    </div>
+    <input type="file" id="dosya" accept=".json,application/json" hidden>
+  </header>
+
+  <section id="karsilama">
+    <h2 id="karsilama-baslik">Klavyeni bağla</h2>
+    <p id="karsilama-metin">Kabloyu tak, sonra açılan pencerede MonsGeek Keyboard'u seç. Mevcut ayarların önce yedeklenir.</p>
+    <button class="dugme ana" id="bagla">Klavyeyi bağla</button>
+  </section>
+
+  <main id="uygulama" hidden>
+    <div class="cubuk">
+      <div class="secenekler" role="tablist" aria-label="Bölüm">
+        <button role="tab" id="sekme-tuslar" aria-controls="tus-panel" aria-selected="true">Tuşlar</button>
+        <button role="tab" id="sekme-isik" aria-controls="isik-panel" aria-selected="false" tabindex="-1">Işık</button>
+        <button role="tab" id="sekme-klavyem" aria-controls="klavyem-panel" aria-selected="false" tabindex="-1">Klavyem</button>
+      </div>
+      <div class="secenekler" role="group" aria-label="Katman" id="katmanlar">
+        <button data-katman="0" aria-pressed="true">Normal</button>
+        <button data-katman="1" aria-pressed="false">Fn basılıyken</button>
+      </div>
+    </div>
+
+    <div id="sahne"><canvas id="masa" aria-hidden="true"></canvas><div id="kasa"><div id="plaka"><canvas id="isik-ic" aria-hidden="true"></canvas><div id="klavye" role="group" aria-label="Klavye"></div></div></div></div>
+
+    <div class="panel" id="tus-panel" role="tabpanel" aria-labelledby="sekme-tuslar">
+      <div class="secili">
+        <h2 id="secili-ad">Değiştirmek istediğin tuşa tıkla</h2>
+        <div class="secenekler" role="group" aria-label="Düğme hareketi" id="hareketler" hidden>
+          <button data-hareket="sol">Sola çevir</button>
+          <button data-hareket="sag">Sağa çevir</button>
+          <button data-hareket="bas">Bas</button>
+        </div>
+        <p id="secili-gorev"></p>
+        <p id="uyari" hidden>Bu kısayol klavyedeki tüm ayarları siler. Kapatmak için "Kapalı" görevini seç.</p>
+      </div>
+      <div id="secici" hidden>
+        <div class="bul">
+          <input type="search" id="ara" placeholder="Görev ara" aria-label="Görev ara">
+          <div class="secenekler" role="group" aria-label="Görev grubu" id="gruplar"></div>
+        </div>
+        <div class="ozel" id="kisayol-panel" hidden>
+          <div class="secenekler" role="group" aria-label="Birlikte basılacak tuşlar" id="kisayol-mod"></div>
+          <input id="kisayol-tus" readonly placeholder="Buraya tıkla, tuşa bas" aria-label="Kısayolun tuşu">
+          <button class="dugme ana" id="kisayol-ata">Ata</button>
+        </div>
+        <div class="ozel" id="makro-panel" hidden>
+          <textarea id="makro-metin" rows="2" maxlength="700" placeholder="Tuşa basınca yazılacak metin, örneğin e-posta adresin" aria-label="Makro metni" aria-describedby="makro-notu"></textarea>
+          <button class="dugme ana" id="makro-ata">Seçili tuşa ata</button>
+          <p class="ipucu" id="makro-notu">Türkçe Q ve Caps Lock kapalıyken doğru yazar. Şifre koyma, klavyeyi kullanan herkes görebilir.</p>
+        </div>
+        <div id="gorevler"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="isik-panel" role="tabpanel" aria-labelledby="sekme-isik" hidden>
+      <div class="ayarlar">
+      <div class="ayar"><label for="efekt">Efekt</label><select id="efekt"></select></div>
+      <div class="ayar" id="renk-satiri"><label for="renk">Renk</label><span><input type="color" id="renk" aria-describedby="renk-ipucu"> <span class="ipucu" id="renk-ipucu">Koyuluğu parlaklıktan ayarla</span></span></div>
+      <div class="ayar"><label for="parlaklik">Parlaklık</label><input type="range" id="parlaklik" min="0" max="103"><output id="parlaklik-deger"></output></div>
+      <div class="ayar"><label for="hiz">Hız</label><input type="range" id="hiz" min="0" max="255"><output id="hiz-deger"></output></div>
+      <p class="ipucu" id="gokkusagi-notu" hidden></p>
+      <p class="ipucu" id="basinca" hidden>Bu efekt basınca yanar. Klavyende bir tuşa bas, burada da görürsün.</p>
+      </div>
+      <div class="sahneler">
+      <button class="studyo-giris" id="muzik-ac"><span>Müzikle dans ettir</span><span aria-hidden="true" class="cubuklar"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></button>
+      <button class="studyo-giris" id="studyo-ac"><span>Tuşları tek tek boya</span><span aria-hidden="true" id="giris-isiklari"></span></button>
+      </div>
+    </div>
+
+    <div class="panel" id="klavyem-panel" role="tabpanel" aria-labelledby="sekme-klavyem" hidden>
+      <div class="secenekler" role="group" aria-label="Görünüm" id="klavyem-gorunum">
+        <button data-gorunum="test">Tuş testi</button>
+        <button data-gorunum="isi">Isı haritası</button>
+        <button data-gorunum="rehber">Fn rehberi</button>
+      </div>
+      <div id="gorunum-test" class="gorunum">
+        <div role="status"><h2 id="test-baslik"></h2><p id="test-metin"></p></div>
+        <p class="aciklama" aria-hidden="true"><i style="--c:#1f8f4a"></i>Denendi <i style="--c:#ef2b1f"></i>Çift basıyor <i style="--c:#f2f2f2"></i>Şu an basılı</p>
+        <button class="dugme" id="test-bastan">Baştan başla</button>
+      </div>
+      <div id="gorunum-isi" class="gorunum" hidden>
+        <h2 id="isi-baslik"></h2><p id="isi-metin"></p>
+        <div class="olcek" aria-hidden="true"><span>Az</span><i></i><span>Çok</span></div>
+        <p class="ipucu">Yalnızca hangi tuşa kaç kez bastığın sayılır; sırası ve yazdıkların tutulmaz, veri bu bilgisayardan çıkmaz. Uygulama açık ve klavye kabloluyken sayar.</p>
+        <button class="dugme ana" id="isi-ac"></button> <button class="dugme" id="isi-sil">Sayıları sil</button>
+      </div>
+      <div id="gorunum-rehber" class="gorunum" hidden>
+        <h2>Fn kısayolların</h2>
+        <dl id="rehber-liste"></dl>
+        <button class="dugme" id="yazdir">Yazdır</button>
+      </div>
+    </div>
+
+    <section id="muzik-panel" class="sahne-paneli" aria-label="Müzikle dans" hidden>
+      <h2>Klavyen dans ediyor</h2>
+      <p id="muzik-metin" role="status"></p>
+      <div class="eylemler">
+        <div class="secenekler" role="group" aria-label="Işığın kaynağı" id="muzik-kaynak">
+          <button data-kaynak="ses">Sese göre</button>
+          <button data-kaynak="ekran">Ekran rengine göre</button>
+        </div>
+        <button class="dugme ana" id="muzik-dur">Durdur</button>
+      </div>
+    </section>
+
+    <section id="studyo-panel" class="sahne-paneli" aria-label="Işık stüdyosu" hidden>
+      <div role="status"><h2 id="studyo-baslik"></h2><p id="studyo-metin"></p></div>
+      <div id="ampuller" role="group" aria-label="Işık rengi"></div>
+      <div class="eylemler">
+        <div id="hazirlar" role="group" aria-label="Hazır düzenler"></div>
+        <button class="dugme" id="studyo-cik">Çık</button>
+        <button class="dugme ana" id="aktar">Klavyeye aktar</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="gizli" id="duyuru" role="status"></div>
+
+<script src="via.js"></script>
+<script src="veri.js"></script>
+<script src="isik.js"></script>
+<script src="kisayol.js"></script>
+<script src="olcum.js"></script>
+<script src="studyo.js"></script>
+<script src="gorev.js"></script>
+<script src="klavyem.js"></script>
+<script src="muzik.js"></script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const DEMO = new URLSearchParams(location.search).has('demo');
+const FILTRE = { vendorId: 0x342d, productId: 0xe4c5, usagePage: 0xff60, usage: 0x61 };
+const YEDEK_ANAHTARI = 'm1v5-ilk-yedek';
+const KAPAKLAR = ['#d4d4d1', '#b3b3b1', '#919191', '#68686a', '#454547', '#26272a'];
+const YON = { sol: 0, sag: 1 };
+
+let cihaz = null, via = null, ilk = null, baglaniyor = false;
+let katman = 0, secili = null, hareket = 'sol', grup = GRUPLAR[0].ad;
+let isikBekliyor = false, isikKaydi = null; // henüz kalıcı olmayan ışık değişikliği ve kayıt zamanlayıcısı
+const gecmis = []; // kablo çıkıp takılınca da sürer
+
+const yer = (k, t) => k * 90 + t.satir * 15 + t.sutun;
+const donen = (t) => t.satir === 0 && t.sutun === 14;
+
+/* ---------- bağlantı ---------- */
+
+function karsila(baslik, metin, dugme = true) {
+  $('karsilama-baslik').textContent = baslik;
+  $('karsilama-metin').textContent = metin;
+  $('bagla').hidden = !dugme;
+  $('karsilama').hidden = false;
+  for (const id of ['uygulama', 'geri', 'profiller']) $(id).hidden = true;
+  $('baglanti').textContent = 'Bağlı değil';
+}
+
+async function baglan(yeni) {
+  if (baglaniyor || via) return;
+  baglaniyor = true;
+  $('baglanti').textContent = 'Klavye okunuyor…';
+  const deneme = new Via(yeni, { gecmis });
+  cihaz = yeni;
+  via = deneme;
+  try {
+    if (!yeni.opened) await yeni.open?.();
+    const simdi = await deneme.yedekle();
+    ilk = deneme.ilk = ilkYedek(simdi);
+    await isigiKurtar(deneme);
+    $('karsilama').hidden = true;
+    for (const id of ['uygulama', 'geri', 'profiller']) $(id).hidden = false;
+    $('baglanti').textContent = DEMO ? 'Demo, klavye bağlı değil' : 'Bağlı';
+    ciz();
+    await yarimKaydiKurtar(deneme);
+    ciz();
+  } catch (e) {
+    console.error(e);
+    deneme.kapat();
+    if (via !== deneme) return; // kablo bu sırada çıktı, ekranı koptu() çizdi
+    via = cihaz = null;
+    karsila('Klavye yanıt vermiyor', "Kabloyu tak, Caps Lock altındaki anahtarı ortaya al, Fn+U bas. Sonra yeniden dene.");
+  } finally {
+    baglaniyor = false;
+  }
+}
+
+function koptu() {
+  clearTimeout(isikKaydi);
+  isikBekliyor = false;
+  via?.kapat();
+  via = cihaz = null;
+  if (studyo) studyoKapat();
+  muzikDur();
+  isiSakla();
+  menuKapat();
+  karsila('Bağlantı kesildi', 'Kabloyu yeniden tak. Klavye görününce kendiliğinden bağlanır.');
+}
+
+// İlk yedek bir kez alınır ve sonraki açılışlarda üzerine yazılmaz.
+function ilkYedek(simdi) {
+  if (ilk || DEMO) return ilk ?? simdi;
+  try {
+    const eski = JSON.parse(localStorage.getItem(YEDEK_ANAHTARI));
+    if (profilGecerli(eski)) return eski;
+  } catch {}
+  try {
+    localStorage.setItem(YEDEK_ANAHTARI, JSON.stringify(simdi));
+  } catch {
+    bildir('İlk yedek tarayıcıda saklanamadı. Profiller menüsünden dosyaya kaydet.');
+  }
+  return simdi;
+}
+
+const bizimki = (d) =>
+  d.vendorId === FILTRE.vendorId && d.productId === FILTRE.productId &&
+  d.collections.some((c) => c.usagePage === FILTRE.usagePage && c.usage === FILTRE.usage);
+
+/* ---------- işlemler ---------- */
+
+let bildirimSayaci;
+function bildir(metin) {
+  $('bildirim')?.remove();
+  const b = Object.assign(document.createElement('div'), { id: 'bildirim', textContent: metin });
+  b.setAttribute('aria-hidden', true);
+  document.body.append(b);
+  $('duyuru').textContent = '';
+  setTimeout(() => ($('duyuru').textContent = metin), 50);
+  clearTimeout(bildirimSayaci);
+  bildirimSayaci = setTimeout(() => b.remove(), 5000);
+}
+
+// Tarayıcının kendi hataları İngilizcedir; kullanıcı ne yapacağını görsün.
+function hataBildir(e) {
+  console.error(e);
+  bildir(e.constructor === Error ? e.message : 'Klavyeye ulaşılamadı. Kabloyu çıkarıp yeniden tak.');
+}
+
+async function yap(f, tamam) {
+  const v = via;
+  if (!v) return;
+  try {
+    await f();
+    if (tamam) bildir(tamam);
+  } catch (e) {
+    if (via === v) hataBildir(e);
+  }
+  if (via && via === v) ciz();
+}
+
+async function isikBosalt() {
+  if (!isikBekliyor) return;
+  clearTimeout(isikKaydi);
+  isikBekliyor = false;
+  await via.isikKaydet();
+}
+function isikDegis(ad, deger) {
+  isikBekliyor = true;
+  $('geri').disabled = false;
+  const v = via;
+  v.isikYaz(ad, deger).catch((e) => { if (via === v) hataBildir(e); });
+}
+// Ok tuşuyla ayarlarken her adım belleğe yazılmasın diye kayıt kısa süre bekler.
+function isikKaydetSonra() {
+  clearTimeout(isikKaydi);
+  isikKaydi = setTimeout(() => yap(isikBosalt), 400);
+}
+
+const geriAl = () => yap(async () => { await isikBosalt(); await via.geriAl(); });
+
+function seciliKod() {
+  if (donen(secili) && hareket !== 'bas') return via.durum.dugme[katman][YON[hareket]];
+  return via.durum.tuslar[yer(katman, secili)];
+}
+
+const fnOnayi = () => katman !== 0 || secili.satir !== 5 || secili.sutun !== 10 ||
+  confirm('Fn tuşunu değiştirirsen Fn kısayollarına ulaşamayabilirsin. Devam edilsin mi?');
+
+function ata(kod) {
+  if (kod !== seciliKod() && !fnOnayi()) return;
+  const t = secili, k = katman, h = hareket;
+  yap(() => tusaYaz(t, k, h, kod));
+}
+
+const tusaYaz = (t, k, h, kod, gecmis = true) =>
+  donen(t) && h !== 'bas' ? via.dugmeYaz(k, h === 'sag', kod, { gecmis }) : via.tusYaz(k, t.satir, t.sutun, kod, { gecmis });
+
+/* ---------- çizim ---------- */
+
+function kur() {
+  const parca = document.createDocumentFragment();
+  for (const t of YERLESIM) {
+    const b = document.createElement('button');
+    b.className = 'tus' + (donen(t) ? ' donen' : '');
+    b.style.cssText = `left:${(t.x / 16.75) * 100}%;top:${(t.y / 6.5) * 100}%;width:${(t.w / 16.75) * 100}%;` +
+      `--kapak:${KAPAKLAR[t.satir]};--px:${((t.x + t.w / 2 - 8.375) / 8.375).toFixed(3)}`; // --px: kameraya göre yatay konum, dış duvar daha az görünür
+    b.append(document.createElement('span'));
+    b.tabIndex = -1;
+    b.onclick = (e) => {
+      if (!studyo) { secili = t; ciz(); }
+      else if (studyo.asama === 'sec' && e.detail === 0) { // klavyeyle boyama; fare pointerdown ile boyar
+        studyo.sil = tasarim[t.satir * 15 + t.sutun] === studyo.renk;
+        boya(t);
+      }
+    };
+    b.onfocus = () => { for (const o of YERLESIM) o.el.tabIndex = o === t ? 0 : -1; };
+    t.el = b;
+    parca.append(b);
+  }
+  YERLESIM[0].el.tabIndex = 0;
+  $('klavye').append(parca);
+
+  for (const g of GRUPLAR) {
+    const b = Object.assign(document.createElement('button'), { textContent: g.ad });
+    b.onclick = () => { grup = g.ad; $('ara').value = ''; ciz(); };
+    $('gruplar').append(b);
+  }
+  for (const [isim, no] of EFEKTLER) $('efekt').append(new Option(isim, no));
+  studyoKur();
+  gorevKur();
+  klavyemKur();
+  muzikKur();
+}
+
+function ciz() {
+  const d = via.durum;
+  $('geri').disabled = !via.geriAlinabilir && !isikBekliyor;
+
+  for (const t of YERLESIM) {
+    const n = yer(katman, t), kod = d.tuslar[n], devralan = kod === 1 && katman > 0;
+    const taban = ad(ilk.tuslar[yer(0, t)]);
+    const metin = donen(t) ? '' : kisaAd(devralan ? d.tuslar[yer(0, t)] : kod);
+    t.el.firstChild.textContent = metin;
+    t.el.classList.toggle('tek', metin.length === 1);
+    t.el.classList.toggle('uzun', metin.length > 7);
+    t.el.classList.toggle('devralan', devralan);
+    t.el.classList.toggle('riskli', kod === 0x7c03 || kod === 0x7c00);
+    t.el.classList.toggle('degisti', kod !== ilk.tuslar[n] || (donen(t) && String(d.dugme[katman]) !== String(ilk.dugme[katman])));
+    t.el.setAttribute('aria-pressed', t === secili);
+    t.el.setAttribute('aria-label', donen(t) ? 'Ayar düğmesi' : `${taban} tuşu, görevi: ${ad(kod)}`);
+  }
+  for (const b of $('katmanlar').children) b.setAttribute('aria-pressed', +b.dataset.katman === katman);
+  $('klavye').classList.toggle('fn', katman === 1);
+  if (studyo) return studyoCiz();
+
+  if (secili) {
+    const kod = seciliKod(), dugmeMi = donen(secili);
+    $('secili-ad').textContent = dugmeMi ? 'Ayar düğmesi' : `${ad(ilk.tuslar[yer(0, secili)])} tuşu`;
+    $('secili-gorev').textContent = `Şu anki görevi: ${gorevAdi(kod)}`;
+    $('uyari').hidden = kod !== 0x7c03;
+    $('hareketler').hidden = !dugmeMi;
+    for (const b of $('hareketler').children) b.setAttribute('aria-pressed', b.dataset.hareket === hareket);
+    $('secici').hidden = false;
+    gorevleriCiz(kod);
+  }
+  isigiCiz();
+  klavyemCiz();
+}
+
+function gorevleriCiz(kod) {
+  const aranan = $('ara').value.trim();
+  for (const b of $('gruplar').children) b.setAttribute('aria-pressed', !aranan && b.textContent === grup);
+  $('kisayol-panel').hidden = aranan || grup !== 'Kısayol';
+  $('makro-panel').hidden = aranan || grup !== 'Makro';
+  if (!aranan && OZEL_GRUPLAR[grup]) return OZEL_GRUPLAR[grup](kod);
+  const kodlar = aranan ? ara(aranan) : GRUPLAR.find((g) => g.ad === grup).kodlar;
+  const kisayollar = aranan ? kisayolAra(aranan) : [];
+  const odak = document.activeElement?.dataset?.kod;
+  $('gorevler').replaceChildren(...kodlar.map((k) => {
+    const b = Object.assign(document.createElement('button'), { className: 'gorev', textContent: ad(k) });
+    b.dataset.kod = k;
+    b.setAttribute('aria-pressed', k === kod);
+    b.onclick = () => ata(k);
+    return b;
+  }), ...kisayollar.map((h) => kisayolDugmesi(h, kod)));
+  if (!kodlar.length && !kisayollar.length)
+    $('gorevler').append(Object.assign(document.createElement('p'), { className: 'bos', textContent: 'Bu adla bir görev yok.' }));
+  if (odak) $('gorevler').querySelector(`[data-kod="${odak}"]`)?.focus();
+}
+
+const yuzde = (oran) => '%' + Math.round(oran * 100);
+function isigiCiz() {
+  // Kaydırıcı sürüklenirken klavyeden gelen eski değer üzerine yazılmasın.
+  if (!isikBekliyor) {
+    const i = via.durum.isik;
+    $('efekt').value = i.efekt;
+    $('renk').value = hsdenRenk(i.renk);
+    $('parlaklik').value = parlakliktanAdim(i.parlaklik);
+    $('hiz').value = i.hiz;
+  }
+  isikOnizle();
+}
+function isikOnizle() {
+  $('parlaklik-deger').textContent = yuzde($('parlaklik').value / 103);
+  $('hiz-deger').textContent = yuzde($('hiz').value / 255);
+  const e = +$('efekt').value;
+  $('renk-satiri').hidden = RENKSIZ.has(e);
+  $('basinca').hidden = !basincaMi(e);
+  $('gokkusagi-notu').hidden = e < 12 || e > 22 || e === 20;
+  $('gokkusagi-notu').textContent = renktenHs($('renk').value)[1] > 60
+    ? 'Bu efekt tüm renkleri dolaşır. Seçtiğin renk yalnızca ne kadar canlı yanacağını belirler.'
+    : 'Renk beyazken bu efekt de beyaz yanar. Gökkuşağı için canlı bir renk seç.';
+  isigiAyarla();
+}
+
+/* ---------- olaylar ---------- */
+
+$('bagla').onclick = async () => {
+  try {
+    const [d] = await navigator.hid.requestDevice({ filters: [FILTRE] });
+    if (d) await baglan(d);
+  } catch (e) {
+    hataBildir(e);
+  }
+};
+
+const sekmeler = [$('sekme-tuslar'), $('sekme-isik'), $('sekme-klavyem')];
+function sekmeSec(s) {
+  for (const b of sekmeler) {
+    b.setAttribute('aria-selected', b === s);
+    b.tabIndex = b === s ? 0 : -1;
+    $(b.getAttribute('aria-controls')).hidden = b !== s;
+  }
+  const tuslar = s === sekmeler[0];
+  $('klavye').inert = !tuslar;
+  $('katmanlar').hidden = !tuslar;
+  if (!tuslar) katman = 0;
+  if (via?.durum) ciz();
+}
+for (const s of sekmeler) {
+  s.onclick = () => sekmeSec(s);
+  s.onkeydown = (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const o = sekmeler.at((sekmeler.indexOf(s) + (e.key === 'ArrowRight' ? 1 : -1)) % sekmeler.length);
+    sekmeSec(o);
+    o.focus();
+  };
+}
+
+for (const b of $('katmanlar').children) b.onclick = () => { katman = +b.dataset.katman; ciz(); };
+for (const b of $('hareketler').children) b.onclick = () => { hareket = b.dataset.hareket; ciz(); };
+$('ara').oninput = () => gorevleriCiz(seciliKod());
+
+// Ok tuşları klavye resminde o yöndeki en yakın tuşa gider.
+$('klavye').onkeydown = (e) => {
+  const yon = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  const t = YERLESIM.find((o) => o.el === document.activeElement);
+  if (!yon || !t) return;
+  e.preventDefault();
+  let en = null, puan = Infinity;
+  for (const o of YERLESIM) {
+    const dx = o.x + o.w / 2 - t.x - t.w / 2, dy = o.y - t.y;
+    const ileri = dx * yon[0] + dy * yon[1], yan = Math.abs(dx * yon[1]) + Math.abs(dy * yon[0]);
+    if (o === t || ileri < 0.4 || (yon[0] && yan > 0.5)) continue;
+    if (ileri + yan * 2 < puan) { puan = ileri + yan * 2; en = o; }
+  }
+  en?.el.focus();
+};
+
+// input: anında göster. change: bırakıldı, kalıcı kaydet.
+$('parlaklik').oninput = () => { isikOnizle(); isikDegis('parlaklik', adimdanParlaklik(+$('parlaklik').value)); };
+$('hiz').oninput = () => { isikOnizle(); isikDegis('hiz', +$('hiz').value); };
+$('renk').oninput = () => {
+  if ($('renk').value === '#000000') return; // siyahın tonu yok, klavyede beyaza döner
+  isikOnizle();
+  isikDegis('renk', renktenHs($('renk').value));
+};
+$('efekt').oninput = () => { isikOnizle(); isikDegis('efekt', +$('efekt').value); };
+for (const id of ['parlaklik', 'hiz', 'renk', 'efekt']) $(id).onchange = isikKaydetSonra;
+
+$('geri').onclick = geriAl;
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('menu').classList.contains('acik')) { menuKapat(true); $('menu-ac').focus(); }
+  if (via && !studyo && !muzik && !['INPUT', 'TEXTAREA'].includes(e.target.tagName) && (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'z') {
+    e.preventDefault();
+    geriAl();
+  }
+});
+
+function menuKapat(aninda = false) {
+  $('menu').classList.toggle('aninda', aninda);
+  $('menu').classList.remove('acik');
+  $('menu-ac').setAttribute('aria-expanded', false);
+}
+$('menu-ac').onclick = (e) => {
+  profilleriCiz();
+  const klavyeyle = e.detail === 0;
+  if ($('menu').classList.contains('acik')) return menuKapat(klavyeyle);
+  $('menu').classList.toggle('aninda', klavyeyle);
+  $('menu').classList.add('acik');
+  $('menu-ac').setAttribute('aria-expanded', true);
+};
+addEventListener('pointerdown', (e) => { if (!$('profiller').contains(e.target)) menuKapat(); });
+
+// Klavyeyle seçilince animasyonsuz kapanır ve odak menü düğmesine döner.
+function menudenSec(e) {
+  menuKapat(e.detail === 0);
+  $('menu-ac').focus();
+}
+
+$('kaydet').onclick = (e) => {
+  menudenSec(e);
+  yap(async () => {
+    await isikBosalt();
+    await dugmeyiKurtar(via);
+    const profil = await via.yedekle();
+    const t = new Date(), iki = (n) => String(n).padStart(2, '0');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(profil)], { type: 'application/json' }));
+    a.download = `m1v5-${t.getFullYear()}-${iki(t.getMonth() + 1)}-${iki(t.getDate())}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  });
+};
+$('yukle').onclick = (e) => { menudenSec(e); $('dosya').click(); };
+$('dosya').onchange = async () => {
+  const [f] = $('dosya').files;
+  $('dosya').value = '';
+  if (!f || !via) return;
+  let p = null;
+  try { p = JSON.parse(await f.text()); } catch {}
+  const uyari = profilGecerli(p) && p.makro ? makroUyarisi(p.makro, via.durum.makro) : null;
+  if (uyari && !confirm(uyari)) return;
+  yap(async () => {
+    await isikBosalt();
+    await via.profilYukle(p, { taninan: taninanKod });
+  }, 'Profil yüklendi. Vazgeçersen Geri al.');
+};
+$('ilke-don').onclick = (e) => {
+  menudenSec(e);
+  yap(async () => { await isikBosalt(); await via.profilYukle(ilk); }, 'İlk yedeğe dönüldü. Vazgeçersen Geri al.');
+};
+
+/* ---------- başlangıç ---------- */
+
+kur();
+if (DEMO) {
+  const s = document.createElement('script');
+  s.src = 'sahte.js';
+  s.onload = () => {
+    globalThis.sahte = new SahteKlavye();
+    sahte.isik[4] = [0, 255]; // demo renkli açılsın
+    baglan(sahte);
+  };
+  document.head.append(s);
+} else if (!navigator.hid) {
+  karsila("Chrome veya Edge gerekiyor", "Bu uygulama Chrome veya Edge'de çalışır. Sayfayı orada aç.", false);
+} else {
+  navigator.hid.addEventListener('disconnect', (e) => { if (e.device === cihaz) koptu(); });
+  navigator.hid.addEventListener('connect', (e) => { if (bizimki(e.device)) baglan(e.device); });
+  navigator.hid.getDevices().then((l) => { const d = l.find(bizimki); if (d) baglan(d); });
+}
+</script>
+</body>
+</html>
