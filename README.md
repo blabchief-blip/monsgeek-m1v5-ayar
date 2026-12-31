@@ -1,8 +1,8 @@
 # M1 V5 Ayar
 
-MonsGeek M1 V5 **VIA** (ANSI, `342D:E4C5`) klavyesi için sade, Türkçe ayar ekranı. Tarayıcıda çalışır, kurulum ve kütüphane yok.
+**Türkçe** | [English](README.en.md)
 
-*A simple, dependency-free WebHID configurator for the MonsGeek M1 V5 VIA (ANSI) keyboard, in Turkish: remapping, shortcuts, macros, lighting, guided per-key colours, music-reactive light, key tester, heat map.*
+MonsGeek M1 V5 **VIA** (ANSI, `342D:E4C5`) klavyesi için sade, Türkçe ayar ekranı. Tarayıcıda çalışır, kurulum ve kütüphane yok.
 
 ![Işık ekranı](docs/isik.png)
 

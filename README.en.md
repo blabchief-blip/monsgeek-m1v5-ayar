@@ -1,0 +1,60 @@
+# M1 V5 Ayar
+
+[Türkçe](README.md) | **English**
+
+A simple configurator for the MonsGeek M1 V5 **VIA** (ANSI, `342D:E4C5`) keyboard. It runs in the browser, with nothing to install and no dependencies. *Ayar* means "settings" in Turkish.
+
+**The interface is in Turkish only**, and key labels and macros assume the Turkish Q layout.
+
+![Lighting screen](docs/isik.png)
+
+## Features
+
+- **Keys (Tuşlar):** remapping, shortcuts, text macros for Turkish Q, the knob, the Fn layer
+- **Lighting (Işık):** live preview of the 46 effects, colour, brightness, speed
+- **Per-key colours (Tuşları tek tek boya):** paint keys on screen or type up to 4 letters, then follow the guide to transfer them to the keyboard
+- **Dance to music (Müzikle dans):** the light follows the sound being played or the colours on your screen
+- **My keyboard (Klavyem):** key tester that also spots double-typing keys, heat map, printable Fn guide
+- **Profiles (Profiller)**, undo, and an automatic backup on first connection
+
+| | |
+|---|---|
+| ![Painting keys](docs/boyama.png) | ![Key tester](docs/tus-testi.png) |
+
+## Usage
+
+1. Download the repository and connect the keyboard by cable.
+2. Open `index.html` in Chrome or Edge and click **Klavyeyi bağla** (Connect keyboard).
+
+If the keyboard does not respond, set the switch under Caps Lock to the middle position and press Fn+U. To try the app without a keyboard, add `?demo` to the address.
+
+## Warnings
+
+- Tested only on the M1 V5 VIA ANSI. The HE/TMR and non-VIA versions use a different protocol.
+- The app does not flash firmware, but key and macro changes are written to the keyboard's memory immediately. Use it at your own risk.
+- Per-key colour transfer uses an undocumented recording mode of the official firmware. It erases the previous key colours, and the keyboard does not type while recording.
+- By factory default, Fn + the key below Esc erases the keyboard's memory. You can disable it in the "Fn basılıyken" (While Fn is held) view.
+- **Be careful with profile files from other people.** Macros type on your computer by themselves when you press their key, so they can also run commands. The app shows any new macros in the file and asks before loading them; do not approve content you do not recognise.
+- Macros are stored as plain text on the keyboard and in the profile files you save. Do not put passwords in them, and check a file before sharing it.
+
+## Privacy
+
+The app does not connect to the internet or send any data. Settings stay in the browser's local storage. The heat map only counts presses per key; it does not record what you type or in which order. In music mode, sound and screen content are processed in the page and never saved.
+
+## Making Chrome remember the permission
+
+The keyboard reports no serial number, so Chrome asks for permission each time you open the app. The enterprise policy `WebHidAllowDevicesForUrls` can avoid this, but if you add `file:///` to it, **every** local HTML file you open in Chrome can change the keyboard's keys without asking. Do not use it unless you are sure what you are doing.
+
+## Development
+
+```
+node --test test.js
+```
+
+`via.js` talks to the keyboard, `veri.js` holds the layout and names, and `isik.js` draws the on-screen light; the other files are the screens. `sahte.js` is the fake keyboard used by the tests and the demo. Code comments and names are in Turkish.
+
+This project is not affiliated with MonsGeek or Akko; trademarks belong to their owners. Key and effect numbers were learned from sources published by QMK, VIA and MonsGeek.
+
+## License
+
+[MIT](LICENSE)
