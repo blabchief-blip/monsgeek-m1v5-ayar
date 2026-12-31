@@ -4,7 +4,7 @@
   const EN = {
     // Sayfa
     'M1 V5 Ayar': 'M1 V5 Settings', 'Bağlı değil': 'Not connected', 'Geri al': 'Undo', Profiller: 'Profiles', Kaydet: 'Save',
-    'Profili dosyaya kaydet': 'Save profile to a file', 'Dosyadan profil yükle': 'Load profile from a file', 'İlk yedeğe dön': 'Restore the first backup',
+    'Profili dosyaya kaydet': 'Save profile to a file', 'Dosyadan profil yükle': 'Load profile from a file', 'İlk yedeğe dön': 'Restore the backup from first use',
     'Şu anki ayarlara ad ver': 'Name the current settings', 'Profil adı': 'Profile name',
     'Klavyeni bağla': 'Connect your keyboard', 'Klavyeyi bağla': 'Connect keyboard',
     "Kabloyu tak, sonra açılan pencerede MonsGeek Keyboard'u seç. Mevcut ayarların önce yedeklenir.":
@@ -35,7 +35,7 @@
     'İlk yedek tarayıcıda saklanamadı. Profiller menüsünden dosyaya kaydet.': 'The first backup could not be stored in the browser. Save it to a file from the Profiles menu.',
     'Klavyeye ulaşılamadı. Kabloyu çıkarıp yeniden tak.': 'Could not reach the keyboard. Unplug the cable and plug it back in.',
     'Chrome veya Edge gerekiyor': 'Chrome or Edge is required', "Bu uygulama Chrome veya Edge'de çalışır. Sayfayı orada aç.": 'This app works in Chrome or Edge. Open the page there.',
-    'Profil yüklendi. Vazgeçersen Geri al.': 'Profile loaded. Use Undo to go back.', 'İlk yedeğe dönüldü. Vazgeçersen Geri al.': 'First backup restored. Use Undo to go back.',
+    'Profil yüklendi. Vazgeçersen Geri al.': 'Profile loaded. Use Undo to go back.', 'İlk yedeğe dönüldü. Vazgeçersen Geri al.': 'Backup from first use restored. Use Undo to go back.',
     'Klavyeyle bağlantı kesildi.': 'The connection to the keyboard was lost.', 'Klavye bu komutu desteklemiyor.': 'The keyboard does not support this command.',
     'Klavye yanıt vermedi. Kabloyu tak, Caps Lock altındaki anahtarı ortaya al, Fn+U bas.': 'The keyboard did not respond. Plug in the cable, set the switch under Caps Lock to the middle, and press Fn+U.',
     'Önce klavyeden yedek alınmalı.': 'The keyboard must be backed up first.', 'Değişiklik klavyede doğrulanamadı.': 'The change could not be verified on the keyboard.',
@@ -72,16 +72,16 @@
       'Your keyboard takes the dominant colour of your screen. No sound was shared; for music, stop, start again and turn on the option to share system audio.',
 
     // Stüdyo
-    Oyun: 'Gaming', 'Türkçe harfler': 'Turkish letters', 'F tuşları': 'F keys', Temizle: 'Clear', 'Yazı yaz': 'Write', 'Tuşlara yazı yaz, en çok 4 harf': 'Write on the keys, up to 4 letters',
+    Oyun: 'Gaming', 'Türkçe harfler': 'Turkish letters', 'F tuşları': 'F keys', Temizle: 'Clear', 'Yazı yaz': 'Spell a word', 'Tuşlara yazı yaz, en çok 4 harf': 'Write on the keys, up to 4 letters',
     '{0} basış': '{0|press|presses}', '{0} tuşu, {1} basış kaldı': '{0} key, {1|press|presses} left', '{0} tuşu, {1}': '{0} key, {1}',
     'Işıkla boya': 'Paint with light', 'Renk seç, tuşlara tıkla ya da basılı tutup sürükle. Aynı renge yeniden tıklarsan söner.': 'Pick a colour, then click keys or drag across them. Click again with the same colour to turn a key off.',
-    'Aktarırken klavyede toplam {0} kez basacaksın.': 'Sending it takes {0|key press|key presses} on the keyboard.',
+    'Aktarırken klavyede toplam {0} kez basacaksın.': 'To save it, you\'ll press the lit keys on your keyboard, {0|press|presses} in total.',
     'Klavye hazırlanıyor': 'Preparing the keyboard', 'Bir saniye.': 'One moment.', 'Klavyedeki ayar düğmesine bas': 'Press the knob on the keyboard',
     'Klavyenin sağ üstündeki yuvarlak düğme. Tüm ışıklar söner, klavyedeki eski tuş renkleri silinir.': 'The round knob at the top right of the keyboard. All lights go out and the old key colours are erased.',
     'Hepsi tamam, ayar düğmesine bir kez daha bas': 'All done, press the knob once more', 'Renkler klavyeye kaydedilir ve tuşlar yeniden yazı yazar.': 'The colours are saved to the keyboard and the keys type again.',
-    'Tuşlara üstündeki sayı kadar bas': 'Press each key as many times as it shows',
+    'Tuşlara üstündeki sayı kadar bas': 'On your keyboard, press each white key the number of times shown',
     '{0} tuş, {1} basış kaldı. Sol üstteki küçük harf tuşun adı. Klavye bu sırada yazmaz; bırakmak için klavyendeki yuvarlak düğmeye bas.':
-      '{0|key|keys}, {1|press|presses} left. The small label at the top left is the name of the key. The keyboard does not type meanwhile; press the round knob on your keyboard to stop.',
+      '{0|key|keys}, {1|press|presses} left. The small label in each key\'s corner shows which key it is. Your keys won\'t type while you do this; press the round knob on your keyboard to stop.',
     'Klavyende bir harfe bas': 'Press a letter on your keyboard', 'Son aktarma yarıda kalmış. Klavyenin yazıp yazmadığına bakıp düzelteceğim.': 'The last transfer was interrupted. This checks whether the keyboard is typing and fixes it.',
     'Ayar düğmesine bir kez bas': 'Press the knob once', 'Klavye hâlâ renk kaydında, bu yüzden yazmıyor. Düğme kaydı bitirir.': 'The keyboard is still recording colours, so it does not type. The knob ends the recording.',
     'Yarım kaydedildi': 'Partly saved', '{0} tuş istediğin renkte değil. Aynı düzeni yeniden aktarabilirsin.': '{0|key does|keys do} not have the colour you chose. You can send the same design again.',
@@ -100,7 +100,7 @@
     'Saymayı durdur': 'Stop counting', 'Saymayı başlat': 'Start counting', 'Düğmeyi sağa çevir': 'Turn the knob right', 'Düğmeyi sola çevir': 'Turn the knob left',
 
     // Görev adları
-    'Alttaki katman': 'Layer below', 'Özel katman': 'Special layer', 'Geri sil': 'Backspace', Boşluk: 'Space', Menü: 'Menu', 'Sol Ctrl': 'Left Ctrl', 'Sol Shift': 'Left Shift', 'Sol Alt': 'Left Alt', 'Sol Win': 'Left Win',
+    'Alttaki katman': 'Same as Normal', 'Özel katman': 'Special layer', 'Geri sil': 'Backspace', Boşluk: 'Space', Menü: 'Menu', 'Sol Ctrl': 'Left Ctrl', 'Sol Shift': 'Left Shift', 'Sol Alt': 'Left Alt', 'Sol Win': 'Left Win',
     'Sağ Ctrl': 'Right Ctrl', 'Sağ Shift': 'Right Shift', 'Sağ Win': 'Right Win', 'Sağ {0}': 'Right {0}', 'Bilgisayarı kapat': 'Power off', Uyku: 'Sleep', Uyandır: 'Wake up',
     'Sesi kapat': 'Mute', 'Sesi aç': 'Volume up', 'Sesi kıs': 'Volume down', 'Sonraki parça': 'Next track', 'Önceki parça': 'Previous track', 'Oynat / Duraklat': 'Play / Pause', 'Müzik uygulaması': 'Music app',
     'E-posta': 'E-mail', 'Hesap makinesi': 'Calculator', Dosyalar: 'Files', 'Web araması': 'Web search', Tarayıcı: 'Browser', 'Tarayıcıda geri': 'Browser back', 'Tarayıcıda ileri': 'Browser forward',
@@ -108,7 +108,7 @@
     'İmleç yukarı': 'Pointer up', 'İmleç aşağı': 'Pointer down', 'İmleç sola': 'Pointer left', 'İmleç sağa': 'Pointer right', 'Sol tık': 'Left click', 'Sağ tık': 'Right click', 'Orta tık': 'Middle click',
     'Fare geri': 'Mouse back', 'Fare ileri': 'Mouse forward', 'Tekerlek yukarı': 'Wheel up', 'Tekerlek aşağı': 'Wheel down', 'Tekerlek sola': 'Wheel left', 'Tekerlek sağa': 'Wheel right',
     'Win tuşunu kilitle': 'Lock the Win key', 'NKRO aç/kapat': 'Toggle NKRO', 'Klavye belleğini sil': 'Erase keyboard memory', 'Işığı aç/kapat': 'Toggle light', 'Sonraki efekt': 'Next effect', 'Önceki efekt': 'Previous effect',
-    'Sonraki renk': 'Next colour', 'Önceki renk': 'Previous colour', 'Rengi doygunlaştır': 'More vivid', 'Rengi soldur': 'Less vivid', 'Işığı artır': 'Brighter', 'Işığı azalt': 'Dimmer',
+    'Sonraki renk': 'Next colour', 'Önceki renk': 'Previous colour', 'Rengi doygunlaştır': 'More vivid', 'Rengi soldur': 'Less vivid', 'Işığı artır': 'Key light brighter', 'Işığı azalt': 'Key light dimmer',
     'Efekti hızlandır': 'Faster effect', 'Efekti yavaşlat': 'Slower effect', 'Pil durumu': 'Battery level', 'Renk kaydı': 'Colour recording', 'WASD ile okları değiştir': 'Swap WASD and arrows', 'Sağ Ctrl / Menü değiştir': 'Swap Right Ctrl / Menu',
     // Tuş üstü kısa adlar
     Kapat: 'Power', Sessiz: 'Mute', 'Ses +': 'Vol +', 'Ses −': 'Vol −', Sonraki: 'Next', Önceki: 'Prev', Oynat: 'Play', Müzik: 'Music', Hesap: 'Calc', Dosya: 'Files', Ara: 'Search', 'Ekran +': 'Scr +', 'Ekran −': 'Scr −',

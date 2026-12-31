@@ -656,7 +656,7 @@ function ciz() {
 
 function gorevleriCiz(kod) {
   const aranan = $('ara').value.trim();
-  for (const b of $('gruplar').children) b.setAttribute('aria-pressed', !aranan && b.textContent === grup);
+  for (const b of $('gruplar').children) b.setAttribute('aria-pressed', !aranan && b.textContent === T(grup));
   $('kisayol-panel').hidden = aranan || grup !== 'Kısayol';
   $('makro-panel').hidden = aranan || grup !== 'Makro';
   if (!aranan && OZEL_GRUPLAR[grup]) return OZEL_GRUPLAR[grup](kod);
