@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/banner.png" alt="M1 V5 Ayar, an open source configurator for the MonsGeek M1 V5 VIA keyboard" width="100%"></p>
 
-<h3 align="center">🇬🇧 <b>English</b> &nbsp;|&nbsp; 🇹🇷 <a href="README.tr.md">Türkçe</a></h3>
+<h3 align="center"><b>English</b> &nbsp;|&nbsp; <a href="README.tr.md">Türkçe</a></h3>
 
 # M1 V5 Ayar: MonsGeek M1 V5 VIA configurator
 

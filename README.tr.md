@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/banner-tr.png" alt="M1 V5 Ayar, MonsGeek M1 V5 VIA klavyesi için açık kaynak ayar uygulaması" width="100%"></p>
 
-<h3 align="center">🇬🇧 <a href="README.md">English</a> &nbsp;|&nbsp; 🇹🇷 <b>Türkçe</b></h3>
+<h3 align="center"><a href="README.md">English</a> &nbsp;|&nbsp; <b>Türkçe</b></h3>
 
 # M1 V5 Ayar: MonsGeek M1 V5 VIA ayar uygulaması
 
