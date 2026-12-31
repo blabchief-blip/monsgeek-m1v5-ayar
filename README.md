@@ -1,10 +1,10 @@
-<p align="center"><img src="docs/banner.png" alt="M1 V5 Ayar, an open source configurator for the MonsGeek M1 V5 VIA keyboard" width="100%"></p>
+<p align="center"><img src="docs/banner.png" alt="M1 V5 Configurator, an open source settings app for the MonsGeek M1 V5 VIA keyboard" width="100%"></p>
 
 <h3 align="center"><b>English</b> &nbsp;|&nbsp; <a href="README.tr.md">Türkçe</a></h3>
 
-# M1 V5 Ayar: MonsGeek M1 V5 VIA configurator
+# MonsGeek M1 V5 VIA Configurator
 
-A free, open source alternative to MonsGeek Driver and the VIA app for changing the settings of the **MonsGeek M1 V5 VIA** mechanical keyboard (ANSI, `342D:E4C5`). Remap keys, assign shortcuts and macros, set the RGB lighting and paint each key its own colour. It runs in Chrome or Edge through WebHID, with nothing to install and no account. The downloaded copy needs no internet connection. *Ayar* means "settings" in Turkish.
+A free, open source alternative to MonsGeek Driver and the VIA app for changing the settings of the **MonsGeek M1 V5 VIA** mechanical keyboard (ANSI, `342D:E4C5`). Remap keys, assign shortcuts and macros, set the RGB lighting and paint each key its own colour. It runs in Chrome or Edge through WebHID, with nothing to install and no account. The downloaded copy needs no internet connection.
 
 **[▶ Try the live demo](https://blabchief-blip.github.io/monsgeek-m1v5-ayar/?demo&dil=en)**: no keyboard needed.
 
