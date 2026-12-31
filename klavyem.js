@@ -123,7 +123,7 @@ function klavyemCiz() {
     $('isi-baslik').textContent = toplam ? T('{0} basış', toplam.toLocaleString(dil.yerel)) : T('Henüz sayım yok');
     $('isi-metin').textContent = toplam
       ? T('En çok: {0}.', sirali.slice(0, 5).map(([n, s]) => `${tusAdi(+n)} (${s.toLocaleString(dil.yerel)})`).join(', ')) +
-        (isi.baslangic ? ' ' + T('{0} tarihinden beri.', new Date(isi.baslangic).toLocaleDateString(dil.yerel, { dateStyle: 'medium' })) : '')
+        (isi.baslangic ? ' ' + T('{0} tarihinden beri.', new Date(isi.baslangic).toLocaleDateString(dil.yerel, { dateStyle: dil.kod === 'tr' ? 'long' : 'medium' })) : '')
       : T('Saymayı başlat, klavyeni her zamanki gibi kullan. Çok bastığın tuşlar burada ısınır.');
     $('isi-ac').textContent = T(isi.acik ? 'Saymayı durdur' : 'Saymayı başlat');
     $('isi-sil').disabled = !toplam;
