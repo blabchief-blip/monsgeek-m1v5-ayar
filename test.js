@@ -678,7 +678,7 @@ const IZINLI = new Set(['M1 V5', 'ıçğöşü']);
 test('İngilizcede tuş, kısayol ve makro adları da çevrilir', () => {
   dil.kod = 'en';
   try {
-    assert.equal(ad(0x7700), 'Macro 1');
+    assert.equal(ad(0x7700), 'Text 1');
     assert.equal(ad(0x2c), 'Space');
     assert.equal(ad(0x0806), 'Win + C');
     assert.equal(T('{0} tuş kaldı', 1), '1 key left');

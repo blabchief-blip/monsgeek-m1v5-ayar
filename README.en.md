@@ -10,7 +10,7 @@ The interface is available in English and Turkish; switch with the button at the
 
 ## Features
 
-- **Keys:** remapping, shortcuts, text macros for Turkish Q, the knob, the Fn layer
+- **Keys:** remapping, shortcuts, saved texts (macros) for Turkish Q, the knob, the Fn layer
 - **Lighting:** live preview of the 46 effects, colour, brightness, speed
 - **Per-key colours:** paint keys on screen or type up to 4 letters, then follow the guide to transfer them to the keyboard
 - **Dance to music:** the light follows the sound being played or the colours on your screen
