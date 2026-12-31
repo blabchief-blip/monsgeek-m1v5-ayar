@@ -4,9 +4,11 @@
 
 # M1 V5 Ayar: MonsGeek M1 V5 VIA configurator
 
-A free, open source alternative to MonsGeek Driver and the VIA app for changing the settings of the **MonsGeek M1 V5 VIA** mechanical keyboard (ANSI, `342D:E4C5`). Remap keys, assign shortcuts and macros, set the RGB lighting and paint each key its own colour. It runs in Chrome or Edge through WebHID, with nothing to install, no account and no internet connection needed. *Ayar* means "settings" in Turkish.
+A free, open source alternative to MonsGeek Driver and the VIA app for changing the settings of the **MonsGeek M1 V5 VIA** mechanical keyboard (ANSI, `342D:E4C5`). Remap keys, assign shortcuts and macros, set the RGB lighting and paint each key its own colour. It runs in Chrome or Edge through WebHID, with nothing to install and no account. The downloaded copy needs no internet connection. *Ayar* means "settings" in Turkish.
 
-**[Download (ZIP)](https://github.com/blabchief-blip/monsgeek-m1v5-ayar/archive/refs/heads/main.zip)**, unzip it and open `index.html`.
+**[▶ Try the live demo](https://blabchief-blip.github.io/monsgeek-m1v5-ayar/?demo&dil=en)**: no keyboard needed.
+
+Have an M1 V5 VIA? [Open the app](https://blabchief-blip.github.io/monsgeek-m1v5-ayar/?dil=en) in Chrome or Edge and connect it, or [download the ZIP](https://github.com/blabchief-blip/monsgeek-m1v5-ayar/archive/refs/heads/main.zip) to use it offline.
 
 The interface is available in English and Turkish; switch with the button at the top right. **Key labels and saved texts assume the Turkish Q layout** in both languages.
 
@@ -30,7 +32,7 @@ The interface is available in English and Turkish; switch with the button at the
 1. [Download the ZIP](https://github.com/blabchief-blip/monsgeek-m1v5-ayar/archive/refs/heads/main.zip), unzip it and connect the keyboard by cable.
 2. Open `index.html` in Chrome or Edge and click **Connect keyboard**.
 
-If the keyboard does not respond, set the switch under Caps Lock to the middle position and press Fn+U. To try the app without a keyboard, add `?demo` to the address.
+If the keyboard does not respond, set the switch under Caps Lock to the middle position and press Fn+U. To try the app without a keyboard, use the [live demo](https://blabchief-blip.github.io/monsgeek-m1v5-ayar/?demo&dil=en) or add `?demo` to the address.
 
 ## Warnings
 
@@ -43,7 +45,7 @@ If the keyboard does not respond, set the switch under Caps Lock to the middle p
 
 ## Privacy
 
-The app does not connect to the internet or send any data. Settings stay in the browser's local storage. The heat map only counts presses per key; it does not record what you type or in which order. In music mode, sound and screen content are processed in the page and never saved.
+The app does not send any data. The online version is only loaded from GitHub Pages; the downloaded copy does not connect to the internet at all. Settings stay in the browser's local storage. The heat map only counts presses per key; it does not record what you type or in which order. In music mode, sound and screen content are processed in the page and never saved.
 
 ## Making Chrome remember the permission
 

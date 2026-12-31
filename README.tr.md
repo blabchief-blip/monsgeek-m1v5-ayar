@@ -4,9 +4,11 @@
 
 # M1 V5 Ayar: MonsGeek M1 V5 VIA ayar uygulaması
 
-**MonsGeek M1 V5 VIA** mekanik klavyesinin (ANSI, `342D:E4C5`) ayarlarını değiştirmek için MonsGeek Driver'a ve VIA uygulamasına ücretsiz, açık kaynak bir alternatif. Tuşlara görev, kısayol ve makro ata, RGB ışığı ayarla, her tuşu ayrı renge boya. Chrome veya Edge'de WebHID ile çalışır; kurulum, hesap ve internet bağlantısı gerekmez.
+**MonsGeek M1 V5 VIA** mekanik klavyesinin (ANSI, `342D:E4C5`) ayarlarını değiştirmek için MonsGeek Driver'a ve VIA uygulamasına ücretsiz, açık kaynak bir alternatif. Tuşlara görev, kısayol ve makro ata, RGB ışığı ayarla, her tuşu ayrı renge boya. Chrome veya Edge'de WebHID ile çalışır; kurulum ve hesap gerekmez. İndirilen kopya internetsiz de çalışır.
 
-**[İndir (ZIP)](https://github.com/blabchief-blip/monsgeek-m1v5-ayar/archive/refs/heads/main.zip)**, klasöre çıkar ve `index.html` dosyasını aç.
+**[▶ Canlı demoyu dene](https://blabchief-blip.github.io/monsgeek-m1v5-ayar/?demo&dil=tr)**: klavye gerekmez.
+
+M1 V5 VIA klavyen varsa Chrome veya Edge'de [uygulamayı aç](https://blabchief-blip.github.io/monsgeek-m1v5-ayar/?dil=tr) ve klavyeni bağla ya da internetsiz kullanmak için [ZIP dosyasını indir](https://github.com/blabchief-blip/monsgeek-m1v5-ayar/archive/refs/heads/main.zip).
 
 Arayüzü Türkçe ve İngilizcedir, sağ üstteki düğmeyle değişir. Tuş adları ve hazır metinler iki dilde de Türkçe Q'ya göredir.
 
@@ -30,7 +32,7 @@ Arayüzü Türkçe ve İngilizcedir, sağ üstteki düğmeyle değişir. Tuş ad
 1. [ZIP dosyasını indir](https://github.com/blabchief-blip/monsgeek-m1v5-ayar/archive/refs/heads/main.zip), klasöre çıkar, klavyeyi kabloyla bağla.
 2. `index.html` dosyasını Chrome veya Edge ile aç, **Klavyeyi bağla** de.
 
-Yanıt vermezse Caps Lock altındaki anahtarı ortaya al ve Fn+U bas. Klavyesiz denemek için adresin sonuna `?demo` ekle.
+Yanıt vermezse Caps Lock altındaki anahtarı ortaya al ve Fn+U bas. Klavyesiz denemek için [canlı demoyu](https://blabchief-blip.github.io/monsgeek-m1v5-ayar/?demo&dil=tr) aç ya da adresin sonuna `?demo` ekle.
 
 ## Uyarılar
 
@@ -43,7 +45,7 @@ Yanıt vermezse Caps Lock altındaki anahtarı ortaya al ve Fn+U bas. Klavyesiz 
 
 ## Gizlilik
 
-Uygulama internete bağlanmaz ve veri göndermez. Ayarlar tarayıcının yerel deposunda kalır. Isı haritası yalnızca tuş başına basış sayar, yazılanı ya da sırasını tutmaz. Müzik modundaki ses ve ekran görüntüsü sayfada işlenir, kaydedilmez.
+Uygulama veri göndermez. Çevrimiçi sürüm yalnızca GitHub Pages'ten yüklenir; indirilen kopya internete hiç bağlanmaz. Ayarlar tarayıcının yerel deposunda kalır. Isı haritası yalnızca tuş başına basış sayar, yazılanı ya da sırasını tutmaz. Müzik modundaki ses ve ekran görüntüsü sayfada işlenir, kaydedilmez.
 
 ## Chrome'un izni hatırlaması
 
