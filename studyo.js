@@ -409,7 +409,7 @@ function studyoCiz() {
     basla: ['Klavyedeki ayar düğmesine bas', 'Klavyenin sağ üstündeki yuvarlak düğme. Tüm ışıklar söner, klavyedeki eski tuş renkleri silinir.'],
     bas: bitti
       ? ['Hepsi tamam, ayar düğmesine bir kez daha bas', 'Renkler klavyeye kaydedilir ve tuşlar yeniden yazı yazar.']
-      : ['Tuşlara üstündeki sayı kadar bas', '{0} tuş, {1} basış kaldı. Sol üstteki küçük harf tuşun adı. Klavye bu sırada yazmaz; bırakmak için klavyendeki yuvarlak düğmeye bas.', kalanTus, kalanBasis],
+      : ['Tuşlara üstündeki sayı kadar bas', '{0} tuş, {1} basış kaldı. Sol üstteki küçük harf tuşun adı. Klavye bu sırada yazmaz. Erken bitirmek için yuvarlak düğmeye bas; o ana kadarki renkler kaydedilir.', kalanTus, kalanBasis],
     kurtar: ['Klavyende bir harfe bas', 'Son aktarma yarıda kalmış. Klavyenin yazıp yazmadığına bakıp düzelteceğim.'],
     kapat: ['Ayar düğmesine bir kez bas', 'Klavye hâlâ renk kaydında, bu yüzden yazmıyor. Düğme kaydı bitirir.'],
     son: studyo.eksik

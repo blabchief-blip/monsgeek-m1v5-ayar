@@ -15,7 +15,7 @@
     'Görev ara': 'Search actions', 'Görev grubu': 'Action group', 'Birlikte basılacak tuşlar': 'Keys to hold', 'Kısayolun tuşu': 'Shortcut key',
     'Buraya tıkla, tuşa bas': 'Click here, press a key', Ata: 'Assign', 'Makro metni': 'Macro text', 'Seçili tuşa ata': 'Assign to selected key',
     'Tuşa basınca yazılacak metin, örneğin e-posta adresin': 'Text to type when the key is pressed, such as your e-mail address',
-    'Türkçe Q ve Caps Lock kapalıyken doğru yazar. Şifre koyma, klavyeyi kullanan herkes görebilir.':
+    'Bilgisayarın Türkçe Q\'ya ayarlı ve Caps Lock kapalıyken doğru yazar. Şifre koyma, klavyeyi kullanan herkes görebilir.':
       'Types correctly when your computer is set to Turkish Q and Caps Lock is off. Do not store passwords: anyone using the keyboard can see them.',
     Efekt: 'Effect', Renk: 'Colour', Parlaklık: 'Brightness', Hız: 'Speed', 'Koyuluğu parlaklıktan ayarla': 'Use brightness to make it darker',
     'Bu efekt basınca yanar. Klavyende bir tuşa bas, burada da görürsün.': 'This effect lights up on key presses. Press a key on your keyboard to see it here too.',
@@ -80,7 +80,7 @@
     'Klavyenin sağ üstündeki yuvarlak düğme. Tüm ışıklar söner, klavyedeki eski tuş renkleri silinir.': 'The round knob at the top right of the keyboard. All lights go out and the old key colours are erased.',
     'Hepsi tamam, ayar düğmesine bir kez daha bas': 'All done, press the knob once more', 'Renkler klavyeye kaydedilir ve tuşlar yeniden yazı yazar.': 'The colours are saved to the keyboard and the keys type again.',
     'Tuşlara üstündeki sayı kadar bas': 'On your keyboard, press the keys shown in white above, as many times as the number on each',
-    '{0} tuş, {1} basış kaldı. Sol üstteki küçük harf tuşun adı. Klavye bu sırada yazmaz; bırakmak için klavyendeki yuvarlak düğmeye bas.':
+    '{0} tuş, {1} basış kaldı. Sol üstteki küçük harf tuşun adı. Klavye bu sırada yazmaz. Erken bitirmek için yuvarlak düğmeye bas; o ana kadarki renkler kaydedilir.':
       '{0|key|keys}, {1|press|presses} left. The small label in each key\'s corner shows which key it is. Your keys won\'t type while you do this. Press the round knob to finish early; the colours so far are saved.',
     'Klavyende bir harfe bas': 'Press a letter on your keyboard', 'Son aktarma yarıda kalmış. Klavyenin yazıp yazmadığına bakıp düzelteceğim.': 'The last transfer was interrupted. This checks whether the keyboard is typing and fixes it.',
     'Ayar düğmesine bir kez bas': 'Press the knob once', 'Klavye hâlâ renk kaydında, bu yüzden yazmıyor. Düğme kaydı bitirir.': 'The keyboard is still recording colours, so it does not type. The knob ends the recording.',
@@ -100,7 +100,7 @@
     'Saymayı durdur': 'Stop counting', 'Saymayı başlat': 'Start counting', 'Düğmeyi sağa çevir': 'Turn the knob right', 'Düğmeyi sola çevir': 'Turn the knob left',
 
     // Görev adları
-    'Alttaki katman': 'Same as Normal', 'Özel katman': 'Special layer', 'Geri sil': 'Backspace', Boşluk: 'Space', Menü: 'Menu', 'Sol Ctrl': 'Left Ctrl', 'Sol Shift': 'Left Shift', 'Sol Alt': 'Left Alt', 'Sol Win': 'Left Win',
+    'Normal ile aynı': 'Same as Normal', 'Özel katman': 'Special layer', 'Geri sil': 'Backspace', Boşluk: 'Space', Menü: 'Menu', 'Sol Ctrl': 'Left Ctrl', 'Sol Shift': 'Left Shift', 'Sol Alt': 'Left Alt', 'Sol Win': 'Left Win',
     'Sağ Ctrl': 'Right Ctrl', 'Sağ Shift': 'Right Shift', 'Sağ Win': 'Right Win', 'Sağ {0}': 'Right {0}', 'Bilgisayarı kapat': 'Power off', Uyku: 'Sleep', Uyandır: 'Wake up',
     'Sesi kapat': 'Mute', 'Sesi aç': 'Volume up', 'Sesi kıs': 'Volume down', 'Sonraki parça': 'Next track', 'Önceki parça': 'Previous track', 'Oynat / Duraklat': 'Play / Pause', 'Müzik uygulaması': 'Music app',
     'E-posta': 'E-mail', 'Hesap makinesi': 'Calculator', Dosyalar: 'Files', 'Web araması': 'Web search', Tarayıcı: 'Browser', 'Tarayıcıda geri': 'Browser back', 'Tarayıcıda ileri': 'Browser forward',

@@ -6,7 +6,7 @@
     .map(([satir, sutun, x, y, w]) => ({ satir, sutun, x, y, w }));
 
   const ADLAR = {
-    0x0000: 'Kapalı', 0x0001: 'Alttaki katman', 0x5221: 'Fn', 0x5223: 'Fn (Mac)', 0x5224: 'Özel katman',
+    0x0000: 'Kapalı', 0x0001: 'Normal ile aynı', 0x5221: 'Fn', 0x5223: 'Fn (Mac)', 0x5224: 'Özel katman',
     0x28: 'Enter', 0x29: 'Esc', 0x2a: 'Geri sil', 0x2b: 'Tab', 0x2c: 'Boşluk', 0x39: 'Caps Lock',
     0x46: 'Print Screen', 0x47: 'Scroll Lock', 0x48: 'Pause', 0x49: 'Insert', 0x4a: 'Home', 0x4b: 'Page Up',
     0x4c: 'Delete', 0x4d: 'End', 0x4e: 'Page Down', 0x4f: '→', 0x50: '←', 0x51: '↓', 0x52: '↑', 0x53: 'Num Lock',

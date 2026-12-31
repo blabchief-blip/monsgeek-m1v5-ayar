@@ -211,7 +211,7 @@ test('tuş adları Türkçe Q ve anlaşılır', () => {
   const beklenen = {
     0x33: 'Ş', 0x34: 'İ', 0x0c: 'I', 0x2f: 'Ğ', 0x30: 'Ü', 0x36: 'Ö', 0x37: 'Ç', 0x35: '"', 0x31: ',', 0x38: '.',
     0x2d: '*', 0x2e: '-', 0x64: '< > |', 0x1e: '1', 0x27: '0', 0x3a: 'F1', 0x45: 'F12', 0x5221: 'Fn', 0x0000: 'Kapalı',
-    0x0001: 'Alttaki katman', 0xa9: 'Sesi aç', 0x7e55: '0x7E55',
+    0x0001: 'Normal ile aynı', 0xa9: 'Sesi aç', 0x7e55: '0x7E55',
   };
   for (const [kod, isim] of Object.entries(beklenen)) assert.equal(ad(+kod), isim);
 });
