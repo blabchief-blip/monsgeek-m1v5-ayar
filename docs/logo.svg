@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="M1 V5 Ayar">
+  <defs>
+    <linearGradient id="isik" x1="0" x2="1">
+      <stop offset="0" stop-color="#ff2d55"/><stop offset=".22" stop-color="#ff9f0a"/><stop offset=".42" stop-color="#ffe620"/>
+      <stop offset=".6" stop-color="#22e06a"/><stop offset=".8" stop-color="#14b8ff"/><stop offset="1" stop-color="#a03cff"/>
+    </linearGradient>
+    <linearGradient id="govde" x2="0" y2="1"><stop offset="0" stop-color="#4a4b52"/><stop offset=".3" stop-color="#26272c"/><stop offset="1" stop-color="#0d0e10"/></linearGradient>
+    <linearGradient id="ust" x2="0" y2="1"><stop offset="0" stop-color="#2b2c32"/><stop offset="1" stop-color="#43444b"/></linearGradient>
+    <filter id="yay" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
+  </defs>
+  <rect x="26" y="34" width="204" height="196" rx="46" fill="url(#isik)" filter="url(#yay)"/>
+  <rect x="28" y="30" width="200" height="198" rx="40" fill="url(#isik)"/>
+  <rect x="34" y="28" width="188" height="194" rx="36" fill="url(#govde)"/>
+  <path d="M70 29.500h116" stroke="#8b8c94" stroke-width="2.500" stroke-linecap="round" opacity=".7"/>
+  <rect x="54" y="38" width="148" height="142" rx="26" fill="url(#ust)"/>
+  <rect x="55" y="39" width="146" height="140" rx="25" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="2"/>
+  <path d="M81 139V79l25 34 25-34v60M155 93l19-14v60" fill="none" stroke="#f7f6f3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

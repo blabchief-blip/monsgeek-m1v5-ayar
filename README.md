@@ -1,58 +1,64 @@
-# M1 V5 Ayar
+<p align="center"><img src="docs/banner.png" alt="M1 V5 Ayar, an open source configurator for the MonsGeek M1 V5 VIA keyboard" width="100%"></p>
 
-**Türkçe** | [English](README.en.md)
+<h3 align="center">🇬🇧 <b>English</b> &nbsp;|&nbsp; 🇹🇷 <a href="README.tr.md">Türkçe</a></h3>
 
-MonsGeek M1 V5 **VIA** (ANSI, `342D:E4C5`) klavyesi için sade ayar ekranı. Arayüzü Türkçe ve İngilizcedir. Tarayıcıda çalışır, kurulum ve kütüphane yok.
+# M1 V5 Ayar: MonsGeek M1 V5 VIA configurator
 
-![Işık ekranı](docs/isik.png)
+A free, open source alternative to MonsGeek Driver and the VIA app for changing the settings of the **MonsGeek M1 V5 VIA** mechanical keyboard (ANSI, `342D:E4C5`). Remap keys, assign shortcuts and macros, set the RGB lighting and paint each key its own colour. It runs in Chrome or Edge through WebHID, with nothing to install, no account and no internet connection needed. *Ayar* means "settings" in Turkish.
 
-## Özellikler
+**[Download (ZIP)](https://github.com/blabchief-blip/monsgeek-m1v5-ayar/archive/refs/heads/main.zip)**, unzip it and open `index.html`.
 
-- **Tuşlar:** görev atama, kısayollar, Türkçe Q'ya göre hazır metinler (makro), ayar düğmesi, Fn katmanı
-- **Işık:** 46 efektin canlı önizlemesi, renk, parlaklık, hız
-- **Tuşları tek tek boya:** ekranda boya ya da 4 harfe kadar yazı yaz, yönergeyle klavyeye aktar
-- **Müzikle dans:** ışık, çalan sese veya ekran rengine göre değişir
-- **Klavyem:** tuş testi (çift basan tuşları da bulur), ısı haritası, yazdırılabilir Fn rehberi
-- **Profiller**, geri alma ve ilk bağlantıda otomatik yedek
+The interface is available in English and Turkish; switch with the button at the top right. **Key labels and saved texts assume the Turkish Q layout** in both languages.
+
+![Lighting screen](docs/en-isik.png)
+
+## Features
+
+- **Keys:** remapping, shortcuts, saved texts (macros) for Turkish Q, the knob, the Fn layer
+- **Lighting:** live preview of the 46 effects, colour, brightness, speed
+- **Per-key colours:** paint keys on screen or type up to 4 letters, then follow the guide to transfer them to the keyboard
+- **Dance to music:** the light follows the sound being played or the colours on your screen
+- **My keyboard:** key tester that also spots double-typing keys, heat map, printable Fn guide
+- **Profiles**, undo, and an automatic backup on first connection
 
 | | |
 |---|---|
-| ![Boyama](docs/boyama.png) | ![Tuş testi](docs/tus-testi.png) |
+| ![Painting keys](docs/en-boyama.png) | ![Key tester](docs/en-tus-testi.png) |
 
-## Kullanım
+## Usage
 
-1. Depoyu indir, klavyeyi kabloyla bağla.
-2. `index.html` dosyasını Chrome veya Edge ile aç, **Klavyeyi bağla** de.
+1. [Download the ZIP](https://github.com/blabchief-blip/monsgeek-m1v5-ayar/archive/refs/heads/main.zip), unzip it and connect the keyboard by cable.
+2. Open `index.html` in Chrome or Edge and click **Connect keyboard**.
 
-Yanıt vermezse Caps Lock altındaki anahtarı ortaya al ve Fn+U bas. Klavyesiz denemek için adresin sonuna `?demo` ekle.
+If the keyboard does not respond, set the switch under Caps Lock to the middle position and press Fn+U. To try the app without a keyboard, add `?demo` to the address.
 
-## Uyarılar
+## Warnings
 
-- Yalnızca M1 V5 VIA ANSI ile denendi. HE/TMR ve VIA'sız sürümler farklı protokol kullanır.
-- Uygulama firmware yüklemez, ama tuş ve makro değişiklikleri klavyenin belleğine hemen yazılır. Kullanım riski sana aittir.
-- Tuş tuş renk aktarımı, resmi firmware'in belgelenmemiş kayıt modunu kullanır. Önceki tuş renklerini siler ve kayıt sırasında klavye yazı yazmaz.
-- Fabrika ayarında Fn + `"` klavyenin belleğini siler. "Fn basılıyken" görünümünden kapatılabilir.
-- **Başkasının profil dosyasına dikkat et.** Makrolar bastığında bilgisayarına kendiliğinden yazı yazar, yani komut da çalıştırabilir. Uygulama dosyadaki yeni makroları gösterip onay ister; tanımadığın bir içeriği onaylama.
-- Makrolar klavyede ve kaydettiğin profil dosyalarında açık metin olarak durur. Şifre koyma, dosyayı paylaşmadan önce içine bak.
+- Tested only on the M1 V5 VIA ANSI. The HE/TMR and non-VIA versions use a different protocol.
+- The app does not flash firmware, but key and macro changes are written to the keyboard's memory immediately. Use it at your own risk.
+- Per-key colour transfer uses an undocumented recording mode of the official firmware. It erases the previous key colours, and the keyboard does not type while recording.
+- By factory default, Fn + the key below Esc erases the keyboard's memory. You can disable it in the "While Fn is held" view.
+- **Be careful with profile files from other people.** Macros type on your computer by themselves when you press their key, so they can also run commands. The app shows any new macros in the file and asks before loading them; do not approve content you do not recognise.
+- Macros are stored as plain text on the keyboard and in the profile files you save. Do not put passwords in them, and check a file before sharing it.
 
-## Gizlilik
+## Privacy
 
-Uygulama internete bağlanmaz ve veri göndermez. Ayarlar tarayıcının yerel deposunda kalır. Isı haritası yalnızca tuş başına basış sayar, yazılanı ya da sırasını tutmaz. Müzik modundaki ses ve ekran görüntüsü sayfada işlenir, kaydedilmez.
+The app does not connect to the internet or send any data. Settings stay in the browser's local storage. The heat map only counts presses per key; it does not record what you type or in which order. In music mode, sound and screen content are processed in the page and never saved.
 
-## Chrome'un izni hatırlaması
+## Making Chrome remember the permission
 
-Klavye seri numarası bildirmediği için Chrome izni her açılışta yeniden ister. Kurumsal `WebHidAllowDevicesForUrls` kuralı bunu aşabilir, ama kurala `file:///` yazarsan Chrome'da açtığın **her** yerel HTML dosyası klavyenin tuşlarını sormadan değiştirebilir. Ne yaptığından emin değilsen kullanma.
+The keyboard reports no serial number, so Chrome asks for permission each time you open the app. The enterprise policy `WebHidAllowDevicesForUrls` can avoid this, but if you add `file:///` to it, **every** local HTML file you open in Chrome can change the keyboard's keys without asking. Do not use it unless you are sure what you are doing.
 
-## Geliştirme
+## Development
 
 ```
 node --test test.js
 ```
 
-`via.js` klavyeyle konuşur, `veri.js` yerleşim ve adları, `dil.js` İngilizce çevirileri tutar, `isik.js` ekrandaki ışığı çizer; diğer dosyalar ekranlardır. `sahte.js` testlerin ve demonun kullandığı sahte klavyedir.
+`via.js` talks to the keyboard, `veri.js` holds the layout and names, `dil.js` holds the English translations, and `isik.js` draws the on-screen light; the other files are the screens. `sahte.js` is the fake keyboard used by the tests and the demo. Code comments and names are in Turkish.
 
-MonsGeek veya Akko ile bağlantısı yoktur; markalar sahiplerine aittir. Tuş ve efekt numaraları QMK, VIA ve MonsGeek'in yayımladığı kaynaklardan öğrenildi.
+This project is not affiliated with MonsGeek or Akko; trademarks belong to their owners. Key and effect numbers were learned from sources published by QMK, VIA and MonsGeek.
 
-## Lisans
+## License
 
 [MIT](LICENSE)
